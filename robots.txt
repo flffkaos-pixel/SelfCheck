@@ -1,6 +1,7 @@
-User-agent: *
+﻿User-agent: *
 Allow: /
 
+Allow: /research/
 User-agent: Googlebot
 Allow: /
 Crawl-delay: 1
@@ -24,3 +25,4 @@ User-agent: Baiduspider
 Allow: /
 
 Sitemap: https://symptomcheck.pages.dev/sitemap.xml
+
