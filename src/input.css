@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  --primary: #00408b;
+  --primary-light: #e0eeff;
+  --ink: #17173d;
+  --muted: #5b6070;
+  --line: #e2e4ee;
+  --bg: #f7f8fc;
+  --card: #ffffff;
+  --red: #c62828;
+  --orange: #ef6c00;
+
+  --font-sans: 'Manrope', 'Noto Sans KR', -apple-system, 'Malgun Gothic', sans-serif;
+
+  --text-headline-lg: 2.25rem;
+  --text-headline-lg-mobile: 1.875rem;
+  --text-headline-md: 1.5rem;
+  --text-body-md: 1rem;
+  --text-body-sm: 0.875rem;
+  --text-label-sm: 0.875rem;
+  --text-label-md: 1rem;
+
+  --font-headline-lg: 700;
+  --font-headline-md: 600;
+  --font-body-md: 500;
+  --font-label-sm: 500;
+  --font-label-md: 600;
+
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+}
+
+@utility container-max {
+  max-width: 80rem;
+}
+
+@utility margin-mobile {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@utility margin-desktop {
+  padding-left: 2rem;
+  padding-right: 2rem;
+}

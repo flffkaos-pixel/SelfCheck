@@ -206,4 +206,4 @@ const SEVERITY = {
 // 필수 응급 신호 (모든 페이지 공통 표기)
 const COMMON_RED_FLAGS = ['심한 가슴 통증', '갑작스러운 호흡곤란', '편측 마비', '언어장애', '의식 저하', '자살 충동'];
 
-module.exports = { CATEGORY_INFO, DISEASE_EXTRA, SEVERITY, COMMON_RED_FLAGS };
+export { CATEGORY_INFO, DISEASE_EXTRA, SEVERITY, COMMON_RED_FLAGS };

@@ -1,11 +1,15 @@
 #!/usr/bin/env node
 // site-data.json + content-data.js → 정적 페이지 생성
-const fs = require('fs');
-const path = require('path');
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const ROOT = path.resolve(__dirname, '..');
-const DATA = require('./site-data.json');
-const { CATEGORY_INFO, DISEASE_EXTRA, SEVERITY, COMMON_RED_FLAGS } = require('./content-data.js');
+const DATA = (await import('./site-data.json', { with: { type: 'json' } })).default;
+const { CATEGORY_INFO, DISEASE_EXTRA, SEVERITY, COMMON_RED_FLAGS } = await import('./content-data.js');
 
 const SITE = 'https://symptomcheck.pages.dev';
 const TODAY = '2026-08-19';
@@ -16,7 +20,7 @@ fs.mkdirSync(out('health'), { recursive: true });
 fs.mkdirSync(out('diseases'), { recursive: true });
 
 function esc(s) {
-  return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  return String(s || '').replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"');
 }
 
 // Cloudflare Pages가 *.html → 확장자 없는 URL로 308 리다이렉트하므로,
@@ -90,73 +94,7 @@ function symptomNames(symptoms) {
     .map(s => s.name);
 }
 
-// ---- 스타일 & Tailwind ----
-const CSS = `
-:root{--primary:#00408b;--primary-light:#e0eeff;--ink:#17173d;--muted:#5b6070;--line:#e2e4ee;--bg:#f7f8fc;--card:#ffffff;--red:#c62828;--orange:#ef6c00}
-*{margin:0;padding:0;box-sizing:border-box}
-body{color:var(--ink);background:var(--bg);line-height:1.7}
-a{color:var(--primary);text-decoration:none}
-a:hover{text-decoration:underline}
-.container{max-width:980px;margin:0 auto;padding:0 20px}
-header.site{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
-.header-inner{max-width:980px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:24px}
-.brand{font-weight:800;font-size:20px;color:var(--primary)}
-nav.main{display:flex;gap:16px;flex-wrap:wrap}
-nav.main a{color:var(--ink);font-size:15px;font-weight:600}
-nav.main a:hover{color:var(--primary);text-decoration:none}
-.breadcrumb{font-size:13px;color:var(--muted);margin:24px 0 8px}
 
-/* index.html과 동일한 로고/헤드라인 스타일 강제 적용 */
-.text-headline-md{font-size:1.5rem}
-.font-headline-md{font-weight:600;line-height:2rem}
-.text-body-md{font-size:1rem}
-.font-body-md{font-weight:500}
-.text-label-sm{font-size:0.875rem}
-.font-label-sm{font-weight:500}
-.text-label-md{font-size:1rem}
-.font-label-md{font-weight:600}
-.breadcrumb a{color:var(--muted)}
-.breadcrumb a:hover{color:var(--primary)}
-h1{font-size:30px;line-height:1.35;margin:8px 0 12px}
-h2{font-size:21px;margin:28px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--primary-light)}
-h3{font-size:17px;margin:18px 0 8px}
-p{margin-bottom:12px}
-ul,ol{margin:0 0 12px 22px}
-li{margin-bottom:4px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:16px}
-.meta{font-size:13px;color:var(--muted);margin-bottom:16px}
-.badge{display:inline-block;padding:3px 12px;border-radius:999px;font-size:12px;font-weight:700;color:#fff}
-.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;background:var(--primary-light);color:var(--primary);margin:0 4px 6px 0}
-.alert{border:1px solid #f3c6c6;background:#fdf0f0;border-left:5px solid var(--red);border-radius:10px;padding:14px 18px;margin:18px 0}
-.alert h3{color:var(--red);margin:0 0 8px}
-.alert ul{margin-bottom:0}
-.warn{border:1px solid #f5d9a8;background:#fdf6e8;border-left:5px solid var(--orange);border-radius:10px;padding:14px 18px;margin:18px 0}
-.cta{display:block;background:var(--primary);color:#fff;text-align:center;padding:14px 20px;border-radius:12px;font-weight:700;font-size:16px;margin:20px 0}
-.cta:hover{background:#002f66;text-decoration:none}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
-.tile h3{font-size:16px;margin:0 0 6px}
-.tile p{font-size:14px;color:var(--muted);margin:0}
-.tile .cnt{font-size:12px;color:var(--muted);margin-top:8px}
-.related{display:flex;flex-wrap:wrap;gap:8px}
-.related a{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
-.source{font-size:13px;color:var(--muted)}
-footer.site{background:var(--card);border-top:1px solid var(--line);margin-top:48px;padding:32px 0 24px}
-.footer-grid{max-width:980px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
-.footer-grid h4{font-size:14px;margin-bottom:10px}
-.footer-grid ul{list-style:none;margin:0;padding:0}
-.footer-grid li{margin-bottom:6px;font-size:14px}
-.footer-grid a{color:var(--muted)}
-footer.site{background:var(--card);border-top:1px solid var(--line);margin-top:48px;padding:32px 0 24px}
-.footer-grid{max-width:980px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
-.footer-grid h4{font-size:14px;margin-bottom:10px}
-.footer-grid ul{list-style:none;margin:0;padding:0}
-.footer-grid li{margin-bottom:6px;font-size:14px}
-.footer-grid a{color:var(--muted)}
-.copyright{max-width:980px;margin:16px auto 0;padding:0 20px;font-size:13px;color:var(--muted)}
-.footnote{max-width:980px;margin:8px auto 0;padding:0 20px;font-size:12px;color:var(--muted);line-height:1.6}
-@media(max-width:640px){h1{font-size:24px}.header-inner{flex-direction:column;align-items:flex-start;gap:8px;padding-bottom:16px}}
-`;
 
 // Tailwind config (index.html과 동일)
 const TAILWIND_CONFIG = `
@@ -206,10 +144,9 @@ const TAILWIND_CONFIG = `
 </script>
 `;
 
-const TAILWIND_CDN = `<script src="https://cdn.tailwindcss.com"></script>`;
-const GOOGLE_FONTS = `<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>`;
+const CSS_PATH = '/dist/output.css';
 
-// head()에 Tailwind/Fonts 포함
+// head()에 빌드된 CSS 파일 사용
 function head(title, desc, canonical, schema) {
   const json = schema ? `<script type="application/ld+json">${JSON.stringify(schema)}</script>` : '';
   return `<!DOCTYPE html>
@@ -229,39 +166,7 @@ function head(title, desc, canonical, schema) {
 <meta property="og:locale" content="ko_KR"/>
 <meta property="og:image" content="${SITE}/og-image.png"/>
 <meta name="twitter:card" content="summary_large_image"/>
-${TAILWIND_CDN}
-${GOOGLE_FONTS}
-${TAILWIND_CONFIG}
-<style>${CSS}</style>
-${json}
-</head>
-<body>`;
 }
-function head(title, desc, canonical, schema) {
-  const json = schema ? `<script type="application/ld+json">${JSON.stringify(schema)}</script>` : '';
-  return `<!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>${esc(title)}</title>
-<meta name="description" content="${esc(desc)}"/>
-<meta name="robots" content="index,follow,max-image-preview:large"/>
-<link rel="canonical" href="${canonical}"/>
-<meta property="og:type" content="website"/>
-<meta property="og:site_name" content="${BRAND}"/>
-<meta property="og:title" content="${esc(title)}"/>
-<meta property="og:description" content="${esc(desc)}"/>
-<meta property="og:url" content="${canonical}"/>
-<meta property="og:locale" content="ko_KR"/>
-<meta property="og:image" content="${SITE}/og-image.png"/>
-<meta name="twitter:card" content="summary_large_image"/>
-${TAILWIND_CDN}
-${GOOGLE_FONTS}
-${TAILWIND_CONFIG}
-<style>${CSS}</style>
-${json}
-</head>
 <body>`;
 }
 
