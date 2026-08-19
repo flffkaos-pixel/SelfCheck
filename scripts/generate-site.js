@@ -279,7 +279,7 @@ function headerNav(activePage = 'home') {
   // 차이점만: logo onclick(App.goToStep→window.location.href), health href 상대경로(/health/),
   // lang onclick(App.toggleLang→window.location.href), activePage 분기
   return `<header class="w-full top-0 sticky z-50 bg-surface border-b border-outline-variant" role="banner">
-<div class="flex justify-between items-center max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop h-20">
+<div class="flex justify-between items-center max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop px-12 h-20">
 <div class="flex items-center gap-8">
 <span class="text-headline-md font-headline-md text-primary cursor-pointer" onclick="window.location.href='${SITE}/'">${BRAND}</span>
 <nav class="hidden md:flex gap-6">
