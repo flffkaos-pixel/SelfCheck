@@ -290,7 +290,7 @@ function headerNav(activePage = 'home') {
 </nav>
 </div>
 <div class="flex items-center gap-4">
-<button id="langToggle" onclick="window.location.href='${SITE}/?lang=en'" class="text-label-sm font-label-sm px-3 py-1.5 border border-outline-variant rounded-full text-on-surface-variant hover:border-primary hover:text-primary transition-all" aria-label="영어">English</button>
+<button id="langToggle" onclick="window.location.href=window.location.href.split('?')[0]+'?lang=en'" class="text-label-sm font-label-sm px-3 py-1.5 border border-outline-variant rounded-full text-on-surface-variant hover:border-primary hover:text-primary transition-all" aria-label="영어">English</button>
 <button id="mobileMenuBtn" class="md:hidden material-symbols-outlined text-on-surface" aria-label="메뉴">menu</button>
 </div>
 </div>
