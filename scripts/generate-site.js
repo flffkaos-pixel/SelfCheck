@@ -266,11 +266,11 @@ function headerNav(activePage = 'home') {
 <div class="flex justify-between items-center max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop h-20">
 <div class="flex items-center gap-8">
 <a class="text-headline-md font-headline-md text-primary cursor-pointer" href="${SITE}/">${BRAND}</a>
-<nav class="hidden md:flex gap-6" role="navigation" aria-label="메인 메뉴">
-<a class="font-body-md text-body-md ${isHome ? 'text-primary font-bold border-b-2 border-primary' : 'text-on-surface-variant hover:text-primary'} pb-1 cursor-pointer transition-all duration-200" href="${SITE}/">자가진단</a>
-<a class="font-body-md text-body-md ${isHealth ? 'text-primary font-bold border-b-2 border-primary' : 'text-on-surface-variant hover:text-primary'} pb-1 cursor-pointer transition-colors duration-200" href="${SITE}/health/">건강 백과</a>
-<a class="font-body-md text-body-md ${isChronic ? 'text-primary font-bold border-b-2 border-primary' : 'text-on-surface-variant hover:text-primary'} pb-1 cursor-pointer transition-colors duration-200" href="${SITE}/#chronic">만성질환 관리</a>
-<a class="font-body-md text-body-md ${isFaq ? 'text-primary font-bold border-b-2 border-primary' : 'text-on-surface-variant hover:text-primary'} pb-1 cursor-pointer transition-colors duration-200" href="${SITE}/#faq">FAQ</a>
+<nav class="hidden md:flex gap-6">
+<a class="font-body-md text-body-md ${isHome ? 'text-primary font-bold border-b-2 border-primary' : 'text-on-surface-variant hover:text-primary'} pb-1 cursor-pointer ${isHome ? 'transition-all' : 'transition-colors'} duration-200" href="${SITE}/">자가진단</a>
+<a class="font-body-md text-body-md ${isHealth ? 'text-primary font-bold border-b-2 border-primary' : 'text-on-surface-variant hover:text-primary'} pb-1 cursor-pointer ${isHealth ? 'transition-all' : 'transition-colors'} duration-200" href="${SITE}/health/">건강 백과</a>
+<a class="font-body-md text-body-md ${isChronic ? 'text-primary font-bold border-b-2 border-primary' : 'text-on-surface-variant hover:text-primary'} pb-1 cursor-pointer ${isChronic ? 'transition-all' : 'transition-colors'} duration-200" href="${SITE}/#chronic">만성질환 관리</a>
+<a class="font-body-md text-body-md ${isFaq ? 'text-primary font-bold border-b-2 border-primary' : 'text-on-surface-variant hover:text-primary'} pb-1 cursor-pointer ${isFaq ? 'transition-all' : 'transition-colors'} duration-200" href="${SITE}/#faq">FAQ</a>
 </nav>
 </div>
 <div class="flex items-center gap-4">
