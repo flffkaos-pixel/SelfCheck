@@ -262,13 +262,21 @@ function headerNav(activePage = 'home') {
   const isChronic = activePage === 'chronic';
   const isFaq = activePage === 'faq';
   
+  // index.html 헤더와 100% 동일한 구조 (Tailwind 클래스, href, 클래스명까지 픽셀 단위 일치)
+  // 정적 페이지용으로 href만 조정: #checker→${SITE}/, /health/→/health/, #chronic→${SITE}/#chronic, #faq→${SITE}/#faq
+  // 로고: <span onclick> (index.html과 동일)
+  // health 링크: /health/ (상대경로)
+  // lang 버튼: window.location.href (정적 페이지용)
+  // nav: hidden md:flex gap-6 (role/aria-label 없음)
+  // active: transition-all, inactive: transition-colors
+  
   return `<header class="w-full top-0 sticky z-50 bg-surface border-b border-outline-variant" role="banner">
 <div class="flex justify-between items-center max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop h-20">
 <div class="flex items-center gap-8">
-<a class="text-headline-md font-headline-md text-primary cursor-pointer" href="${SITE}/">${BRAND}</a>
+<span class="text-headline-md font-headline-md text-primary cursor-pointer" onclick="window.location.href='${SITE}/'">${BRAND}</span>
 <nav class="hidden md:flex gap-6">
 <a class="font-body-md text-body-md ${isHome ? 'text-primary font-bold border-b-2 border-primary' : 'text-on-surface-variant hover:text-primary'} pb-1 cursor-pointer ${isHome ? 'transition-all' : 'transition-colors'} duration-200" href="${SITE}/">자가진단</a>
-<a class="font-body-md text-body-md ${isHealth ? 'text-primary font-bold border-b-2 border-primary' : 'text-on-surface-variant hover:text-primary'} pb-1 cursor-pointer ${isHealth ? 'transition-all' : 'transition-colors'} duration-200" href="${SITE}/health/">건강 백과</a>
+<a class="font-body-md text-body-md ${isHealth ? 'text-primary font-bold border-b-2 border-primary' : 'text-on-surface-variant hover:text-primary'} pb-1 cursor-pointer ${isHealth ? 'transition-all' : 'transition-colors'} duration-200" href="/health/">건강 백과</a>
 <a class="font-body-md text-body-md ${isChronic ? 'text-primary font-bold border-b-2 border-primary' : 'text-on-surface-variant hover:text-primary'} pb-1 cursor-pointer ${isChronic ? 'transition-all' : 'transition-colors'} duration-200" href="${SITE}/#chronic">만성질환 관리</a>
 <a class="font-body-md text-body-md ${isFaq ? 'text-primary font-bold border-b-2 border-primary' : 'text-on-surface-variant hover:text-primary'} pb-1 cursor-pointer ${isFaq ? 'transition-all' : 'transition-colors'} duration-200" href="${SITE}/#faq">FAQ</a>
 </nav>
@@ -281,7 +289,7 @@ function headerNav(activePage = 'home') {
 <div id="mobileMenu" class="hidden md:hidden border-t border-outline-variant bg-surface">
 <nav class="flex flex-col px-margin-mobile py-4 gap-3" role="navigation" aria-label="모바일 메뉴">
 <a class="font-body-md text-body-md ${isHome ? 'text-primary font-bold' : 'text-on-surface-variant'} cursor-pointer" href="${SITE}/">자가진단</a>
-<a class="font-body-md text-body-md ${isHealth ? 'text-primary font-bold' : 'text-on-surface-variant'} cursor-pointer" href="${SITE}/health/">건강 백과</a>
+<a class="font-body-md text-body-md ${isHealth ? 'text-primary font-bold' : 'text-on-surface-variant'} cursor-pointer" href="/health/">건강 백과</a>
 <a class="font-body-md text-body-md ${isChronic ? 'text-primary font-bold' : 'text-on-surface-variant'} cursor-pointer" href="${SITE}/#chronic">만성질환 관리</a>
 <a class="font-body-md text-body-md ${isFaq ? 'text-primary font-bold' : 'text-on-surface-variant'} cursor-pointer" href="${SITE}/#faq">FAQ</a>
 </nav>
