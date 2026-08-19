@@ -61,57 +61,43 @@ footer.site{background:var(--card);border-top:1px solid var(--line);margin-top:4
 .footer-grid ul{list-style:none;margin:0;padding:0}
 .footer-grid li{margin-bottom:6px;font-size:14px}
 .footer-grid a{color:var(--muted)}
+footer.site{background:var(--card);border-top:1px solid var(--line);margin-top:48px;padding:32px 0 24px}
+.footer-grid{max-width:980px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+.footer-grid h4{font-size:14px;margin-bottom:10px}
+.footer-grid ul{list-style:none;margin:0;padding:0}
+.footer-grid li{margin-bottom:6px;font-size:14px}
+.footer-grid a{color:var(--muted)}
 .copyright{max-width:980px;margin:16px auto 0;padding:0 20px;font-size:13px;color:var(--muted)}
 .footnote{max-width:980px;margin:8px auto 0;padding:0 20px;font-size:12px;color:var(--muted);line-height:1.6}
-
-/* ===== 헤더 확장 (index.html과 통일) ===== */
-header.site{position:sticky;top:0;z-index:50}
-.header-inner{max-width:980px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
-.brand{font-weight:800;font-size:20px;color:var(--primary);text-decoration:none}
-.brand:hover{color:var(--primary);text-decoration:none}
-nav.main{display:flex;gap:16px;flex-wrap:wrap}
-nav.main a{color:var(--ink);font-size:15px;font-weight:600;text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
-nav.main a:hover,nav.main a.active{color:var(--primary);border-bottom-color:var(--primary)}
-.lang-btn{font-size:13px;font-weight:600;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);cursor:pointer;transition:all .2s}
-.lang-btn:hover{border-color:var(--primary);color:var(--primary)}
-.mobile-menu-btn{display:none;background:none;border:none;font-size:24px;color:var(--ink);cursor:pointer}
-.mobile-menu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--card);border-bottom:1px solid var(--line);border-top:1px solid var(--line);padding:16px 20px;flex-direction:column;gap:12px;z-index:40}
-.mobile-menu.open{display:flex}
-.mobile-menu a{color:var(--ink);font-size:15px;font-weight:600;padding:8px 0;border-bottom:1px solid var(--line)}
-.mobile-menu a:hover{color:var(--primary)}
-@media(max-width:768px){
-  nav.main{display:none}
-  .mobile-menu-btn{display:block}
-  .header-inner{gap:12px;padding:10px 16px}
-}
-@media(max-width:640px){
-  h1{font-size:24px}
-  .header-inner{padding:10px 16px}
-}
+@media(max-width:640px){h1{font-size:24px}.header-inner{flex-direction:column;align-items:flex-start;gap:8px;padding-bottom:16px}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"MedicalCondition","name":"대동맥박리/대동맥류","description":"대동맥 내막 찢어짐(박리) 또는 혈관 팽창(류). \"찢어지는\" 흉부/등 통증. 즉각 수술 필요. 마판증후군/고혈압 위험.","possibleTreatment":{"@type":"MedicalTherapy","name":"응급 CT/TOE. 스탠포드 A형: 응급 수술. B형: 약물(혈압조절) ± 스텐트. 생존율 시간과 비례."},"riskFactor":{"@type":"MedicalRiskFactor","name":"고혈압, 당뇨병, 고지혈증, 흡연, 비만, 운동 부족, 음주, 가족력, 노령, 스트레스"}},{"@type":"Article","headline":"대동맥박리/대동맥류 - 건강백과","description":"대동맥박리/대동맥류의 주요 증상, 위험 요인, 예방과 치료 방법을 정리한 건강백과 정보입니다. 대동맥 내막 찢어짐(박리) 또는 혈관 팽창(류). \"찢어지는\" 흉부/등 통증. 즉각 수술 필요. 마판증후군/고혈압 위험.","author":{"@type":"Organization","name":"HealSense","url":"https://symptomcheck.pages.dev/about"},"publisher":{"@type":"Organization","name":"HealSense","url":"https://symptomcheck.pages.dev"},"datePublished":"2026-08-19","dateModified":"2026-08-19","mainEntityOfPage":"https://symptomcheck.pages.dev/diseases/대동맥박리-대동맥류"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://symptomcheck.pages.dev/"},{"@type":"ListItem","position":2,"name":"건강백과","item":"https://symptomcheck.pages.dev/health/"},{"@type":"ListItem","position":3,"name":"심혈관 질환","item":"https://symptomcheck.pages.dev/health/cardiovascular"},{"@type":"ListItem","position":4,"name":"대동맥박리/대동맥류"}]}]}</script>
 </head>
 <body>
-<header class="site">
-  <div class="header-inner">
-    <a class="brand" href="https://symptomcheck.pages.dev/">HealSense</a>
-    <nav class="main" role="navigation" aria-label="메인 메뉴">
-      <a href="https://symptomcheck.pages.dev/">자가진단</a>
-      <a href="https://symptomcheck.pages.dev/health/" class="active">건강 백과</a>
-      <a href="https://symptomcheck.pages.dev/#chronic">만성질환 관리</a>
-      <a href="https://symptomcheck.pages.dev/#faq">FAQ</a>
-    </nav>
-    <div style="margin-left:auto;display:flex;align-items:center;gap:12px">
-      <button class="lang-btn" onclick="window.location.href='https://symptomcheck.pages.dev/?lang=en'" aria-label="영어">English</button>
-      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="메뉴 열기" aria-expanded="false">&#9776;</button>
-    </div>
-  </div>
-  <div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="모바일 메뉴">
-    <a href="https://symptomcheck.pages.dev/">자가진단</a>
-    <a href="https://symptomcheck.pages.dev/health/">건강 백과</a>
-    <a href="https://symptomcheck.pages.dev/#chronic">만성질환 관리</a>
-    <a href="https://symptomcheck.pages.dev/#faq">FAQ</a>
-  </div>
+<header class="w-full top-0 sticky z-50 bg-surface border-b border-outline-variant" role="banner">
+<div class="flex justify-between items-center max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop h-20">
+<div class="flex items-center gap-8">
+<a class="text-headline-md font-headline-md text-primary cursor-pointer" href="https://symptomcheck.pages.dev/">HealSense</a>
+<nav class="hidden md:flex gap-6" role="navigation" aria-label="메인 메뉴">
+<a class="font-body-md text-body-md text-primary font-bold border-b-2 border-primary pb-1 cursor-pointer transition-all duration-200" href="https://symptomcheck.pages.dev/">자가진단</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer" href="https://symptomcheck.pages.dev/health/">건강 백과</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer" href="https://symptomcheck.pages.dev/#chronic">만성질환 관리</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer" href="https://symptomcheck.pages.dev/#faq">FAQ</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button id="langToggle" onclick="window.location.href='https://symptomcheck.pages.dev/?lang=en'" class="text-label-sm font-label-sm px-3 py-1.5 border border-outline-variant rounded-full text-on-surface-variant hover:border-primary hover:text-primary transition-all" aria-label="영어">English</button>
+<button id="mobileMenuBtn" class="md:hidden material-symbols-outlined text-on-surface" aria-label="메뉴">menu</button>
+</div>
+</div>
+<div id="mobileMenu" class="hidden md:hidden border-t border-outline-variant bg-surface">
+<nav class="flex flex-col px-margin-mobile py-4 gap-3" role="navigation" aria-label="모바일 메뉴">
+<a class="font-body-md text-body-md text-primary font-bold cursor-pointer" href="https://symptomcheck.pages.dev/">자가진단</a>
+<a class="font-body-md text-body-md text-on-surface-variant cursor-pointer" href="https://symptomcheck.pages.dev/health/">건강 백과</a>
+<a class="font-body-md text-body-md text-on-surface-variant cursor-pointer" href="https://symptomcheck.pages.dev/#chronic">만성질환 관리</a>
+<a class="font-body-md text-body-md text-on-surface-variant cursor-pointer" href="https://symptomcheck.pages.dev/#faq">FAQ</a>
+</nav>
+</div>
 </header>
 <script>
 (function(){
@@ -119,22 +105,17 @@ nav.main a:hover,nav.main a.active{color:var(--primary);border-bottom-color:var(
   var menu=document.getElementById('mobileMenu');
   if(btn&&menu){
     btn.addEventListener('click',function(){
-      var open=menu.classList.toggle('open');
-      btn.setAttribute('aria-expanded',open);
-      btn.innerHTML=open?'&times;':'&#9776;';
+      var open=menu.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded',!open);
     });
     menu.querySelectorAll('a').forEach(function(a){
       a.addEventListener('click',function(){
-        menu.classList.remove('open');
-        btn.setAttribute('aria-expanded','false');
-        btn.innerHTML='&#9776;';
+        menu.classList.add('hidden');
       });
     });
     document.addEventListener('click',function(e){
       if(!menu.contains(e.target)&&!btn.contains(e.target)){
-        menu.classList.remove('open');
-        btn.setAttribute('aria-expanded','false');
-        btn.innerHTML='&#9776;';
+        menu.classList.add('hidden');
       }
     });
   }

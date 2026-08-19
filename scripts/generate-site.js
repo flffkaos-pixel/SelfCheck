@@ -90,7 +90,7 @@ function symptomNames(symptoms) {
     .map(s => s.name);
 }
 
-// ---- 스타일 ----
+// ---- 스타일 & Tailwind ----
 const CSS = `
 :root{--primary:#00408b;--primary-light:#e0eeff;--ink:#17173d;--muted:#5b6070;--line:#e2e4ee;--bg:#f7f8fc;--card:#ffffff;--red:#c62828;--orange:#ef6c00}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -137,36 +137,96 @@ footer.site{background:var(--card);border-top:1px solid var(--line);margin-top:4
 .footer-grid ul{list-style:none;margin:0;padding:0}
 .footer-grid li{margin-bottom:6px;font-size:14px}
 .footer-grid a{color:var(--muted)}
+footer.site{background:var(--card);border-top:1px solid var(--line);margin-top:48px;padding:32px 0 24px}
+.footer-grid{max-width:980px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+.footer-grid h4{font-size:14px;margin-bottom:10px}
+.footer-grid ul{list-style:none;margin:0;padding:0}
+.footer-grid li{margin-bottom:6px;font-size:14px}
+.footer-grid a{color:var(--muted)}
 .copyright{max-width:980px;margin:16px auto 0;padding:0 20px;font-size:13px;color:var(--muted)}
 .footnote{max-width:980px;margin:8px auto 0;padding:0 20px;font-size:12px;color:var(--muted);line-height:1.6}
-
-/* ===== 헤더 확장 (index.html과 통일) ===== */
-header.site{position:sticky;top:0;z-index:50}
-.header-inner{max-width:980px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
-.brand{font-weight:800;font-size:20px;color:var(--primary);text-decoration:none}
-.brand:hover{color:var(--primary);text-decoration:none}
-nav.main{display:flex;gap:16px;flex-wrap:wrap}
-nav.main a{color:var(--ink);font-size:15px;font-weight:600;text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
-nav.main a:hover,nav.main a.active{color:var(--primary);border-bottom-color:var(--primary)}
-.lang-btn{font-size:13px;font-weight:600;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);cursor:pointer;transition:all .2s}
-.lang-btn:hover{border-color:var(--primary);color:var(--primary)}
-.mobile-menu-btn{display:none;background:none;border:none;font-size:24px;color:var(--ink);cursor:pointer}
-.mobile-menu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--card);border-bottom:1px solid var(--line);border-top:1px solid var(--line);padding:16px 20px;flex-direction:column;gap:12px;z-index:40}
-.mobile-menu.open{display:flex}
-.mobile-menu a{color:var(--ink);font-size:15px;font-weight:600;padding:8px 0;border-bottom:1px solid var(--line)}
-.mobile-menu a:hover{color:var(--primary)}
-@media(max-width:768px){
-  nav.main{display:none}
-  .mobile-menu-btn{display:block}
-  .header-inner{gap:12px;padding:10px 16px}
-}
-@media(max-width:640px){
-  h1{font-size:24px}
-  .header-inner{padding:10px 16px}
-}
+@media(max-width:640px){h1{font-size:24px}.header-inner{flex-direction:column;align-items:flex-start;gap:8px;padding-bottom:16px}}
 `;
 
-// ---- 공통 레이아웃 ----
+// Tailwind config (index.html과 동일)
+const TAILWIND_CONFIG = `
+<script>
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "primary": "#00408b",
+          "surface": "#fcf8ff",
+          "surface-container": "#efecff",
+          "surface-container-low": "#f5f2ff",
+          "surface-container-high": "#e8e6ff",
+          "surface-container-highest": "#d8d6ff",
+          "surface-dim": "#d8d6ff",
+          "surface-tint": "#00408b",
+          "surface-variant": "#e1dfff",
+          "surface-container-lowest": "#fff",
+          "on-surface": "#17173d",
+          "on-surface-variant": "#424752",
+          "on-primary": "#ffffff",
+          "on-primary-container": "#bfd2ff",
+          "on-primary-fixed": "#001a41",
+          "on-primary-fixed-variant": "#004493",
+          "primary-container": "#adc7ff",
+          "primary-fixed": "#dee0ff",
+          "primary-fixed-dim": "#adc7ff",
+          "primary": "#00408b",
+          "primary-fixed": "#dee0ff",
+          "outline": "#727784",
+          "outline-variant": "#c2c7d1",
+          "text-primary": "#00408b",
+          "text-on-surface": "#17173d",
+          "text-on-surface-variant": "#424752",
+          "text-on-primary": "#ffffff",
+          "text-primary-fixed": "#001a41",
+          "text-on-primary-fixed": "#ffffff",
+        },
+        fontFamily: {
+          sans: ['Manrope', 'sans-serif'],
+          'material-symbols': ['Material Symbols Outlined', 'sans-serif']
+        }
+      }
+    }
+  }
+</script>
+`;
+
+const TAILWIND_CDN = `<script src="https://cdn.tailwindcss.com"></script>`;
+const GOOGLE_FONTS = `<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>`;
+
+// head()에 Tailwind/Fonts 포함
+function head(title, desc, canonical, schema) {
+  const json = schema ? `<script type="application/ld+json">${JSON.stringify(schema)}</script>` : '';
+  return `<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}"/>
+<meta name="robots" content="index,follow,max-image-preview:large"/>
+<link rel="canonical" href="${canonical}"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="${BRAND}"/>
+<meta property="og:title" content="${esc(title)}"/>
+<meta property="og:description" content="${esc(desc)}"/>
+<meta property="og:url" content="${canonical}"/>
+<meta property="og:locale" content="ko_KR"/>
+<meta property="og:image" content="${SITE}/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+${TAILWIND_CDN}
+${GOOGLE_FONTS}
+${TAILWIND_CONFIG}
+<style>${CSS}</style>
+${json}
+</head>
+<body>`;
+}
 function head(title, desc, canonical, schema) {
   const json = schema ? `<script type="application/ld+json">${JSON.stringify(schema)}</script>` : '';
   return `<!DOCTYPE html>
@@ -193,26 +253,31 @@ ${json}
 }
 
 function headerNav() {
-  return `<header class="site">
-  <div class="header-inner">
-    <a class="brand" href="${SITE}/">${BRAND}</a>
-    <nav class="main" role="navigation" aria-label="메인 메뉴">
-      <a href="${SITE}/">자가진단</a>
-      <a href="${SITE}/health/" class="active">건강 백과</a>
-      <a href="${SITE}/#chronic">만성질환 관리</a>
-      <a href="${SITE}/#faq">FAQ</a>
-    </nav>
-    <div style="margin-left:auto;display:flex;align-items:center;gap:12px">
-      <button class="lang-btn" onclick="window.location.href='${SITE}/?lang=en'" aria-label="영어">English</button>
-      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="메뉴 열기" aria-expanded="false">&#9776;</button>
-    </div>
-  </div>
-  <div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="모바일 메뉴">
-    <a href="${SITE}/">자가진단</a>
-    <a href="${SITE}/health/">건강 백과</a>
-    <a href="${SITE}/#chronic">만성질환 관리</a>
-    <a href="${SITE}/#faq">FAQ</a>
-  </div>
+  // index.html 헤더와 100% 일치 (Tailwind 클래스 사용, 정적 페이지용으로 URL만 조정)
+  return `<header class="w-full top-0 sticky z-50 bg-surface border-b border-outline-variant" role="banner">
+<div class="flex justify-between items-center max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop h-20">
+<div class="flex items-center gap-8">
+<a class="text-headline-md font-headline-md text-primary cursor-pointer" href="${SITE}/">${BRAND}</a>
+<nav class="hidden md:flex gap-6" role="navigation" aria-label="메인 메뉴">
+<a class="font-body-md text-body-md text-primary font-bold border-b-2 border-primary pb-1 cursor-pointer transition-all duration-200" href="${SITE}/">자가진단</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer" href="${SITE}/health/">건강 백과</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer" href="${SITE}/#chronic">만성질환 관리</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer" href="${SITE}/#faq">FAQ</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button id="langToggle" onclick="window.location.href='${SITE}/?lang=en'" class="text-label-sm font-label-sm px-3 py-1.5 border border-outline-variant rounded-full text-on-surface-variant hover:border-primary hover:text-primary transition-all" aria-label="영어">English</button>
+<button id="mobileMenuBtn" class="md:hidden material-symbols-outlined text-on-surface" aria-label="메뉴">menu</button>
+</div>
+</div>
+<div id="mobileMenu" class="hidden md:hidden border-t border-outline-variant bg-surface">
+<nav class="flex flex-col px-margin-mobile py-4 gap-3" role="navigation" aria-label="모바일 메뉴">
+<a class="font-body-md text-body-md text-primary font-bold cursor-pointer" href="${SITE}/">자가진단</a>
+<a class="font-body-md text-body-md text-on-surface-variant cursor-pointer" href="${SITE}/health/">건강 백과</a>
+<a class="font-body-md text-body-md text-on-surface-variant cursor-pointer" href="${SITE}/#chronic">만성질환 관리</a>
+<a class="font-body-md text-body-md text-on-surface-variant cursor-pointer" href="${SITE}/#faq">FAQ</a>
+</nav>
+</div>
 </header>
 <script>
 (function(){
@@ -220,22 +285,17 @@ function headerNav() {
   var menu=document.getElementById('mobileMenu');
   if(btn&&menu){
     btn.addEventListener('click',function(){
-      var open=menu.classList.toggle('open');
-      btn.setAttribute('aria-expanded',open);
-      btn.innerHTML=open?'&times;':'&#9776;';
+      var open=menu.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded',!open);
     });
     menu.querySelectorAll('a').forEach(function(a){
       a.addEventListener('click',function(){
-        menu.classList.remove('open');
-        btn.setAttribute('aria-expanded','false');
-        btn.innerHTML='&#9776;';
+        menu.classList.add('hidden');
       });
     });
     document.addEventListener('click',function(e){
       if(!menu.contains(e.target)&&!btn.contains(e.target)){
-        menu.classList.remove('open');
-        btn.setAttribute('aria-expanded','false');
-        btn.innerHTML='&#9776;';
+        menu.classList.add('hidden');
       }
     });
   }
