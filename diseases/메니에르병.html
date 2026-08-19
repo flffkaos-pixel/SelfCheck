@@ -133,7 +133,7 @@ footer.site{background:var(--card);border-top:1px solid var(--line);margin-top:4
 </head>
 <body>
 <header class="w-full top-0 sticky z-50 bg-surface border-b border-outline-variant" role="banner">
-<div class="flex justify-between items-center max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop h-20">
+<div class="flex justify-between items-center max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop px-12 h-20">
 <div class="flex items-center gap-8">
 <span class="text-headline-md font-headline-md text-primary cursor-pointer" onclick="window.location.href='https://symptomcheck.pages.dev/'">HealSense</span>
 <nav class="hidden md:flex gap-6">
@@ -144,7 +144,7 @@ footer.site{background:var(--card);border-top:1px solid var(--line);margin-top:4
 </nav>
 </div>
 <div class="flex items-center gap-4">
-<button id="langToggle" onclick="window.location.href='https://symptomcheck.pages.dev/?lang=en'" class="text-label-sm font-label-sm px-3 py-1.5 border border-outline-variant rounded-full text-on-surface-variant hover:border-primary hover:text-primary transition-all" aria-label="영어">English</button>
+<button id="langToggle" onclick="window.location.href=window.location.href.split('?')[0]+'?lang=en'" class="text-label-sm font-label-sm px-3 py-1.5 border border-outline-variant rounded-full text-on-surface-variant hover:border-primary hover:text-primary transition-all" aria-label="영어">English</button>
 <button id="mobileMenuBtn" class="md:hidden material-symbols-outlined text-on-surface" aria-label="메뉴">menu</button>
 </div>
 </div>
