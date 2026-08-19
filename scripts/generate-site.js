@@ -94,7 +94,7 @@ function symptomNames(symptoms) {
 const CSS = `
 :root{--primary:#00408b;--primary-light:#e0eeff;--ink:#17173d;--muted:#5b6070;--line:#e2e4ee;--bg:#f7f8fc;--card:#ffffff;--red:#c62828;--orange:#ef6c00}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Pretendard','Noto Sans KR',-apple-system,'Malgun Gothic',sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
+body{color:var(--ink);background:var(--bg);line-height:1.7}
 a{color:var(--primary);text-decoration:none}
 a:hover{text-decoration:underline}
 .container{max-width:980px;margin:0 auto;padding:0 20px}
