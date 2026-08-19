@@ -595,59 +595,95 @@ function healthIndex() {
   const total = DATA.diseases.length;
   const desc = `${BRAND} 건강백과 - ${total}여 가지 질환의 증상, 원인, 위험 요인, 예방과 치료 정보를 카테고리별로 제공합니다.`;
 
+  // 카테고리별 아이콘/색상 매핑
+  const categoryIcons = {
+    respiratory: { icon: 'air', bg: 'bg-status-success/10', color: 'text-status-success', name: 'air' },
+    digestive: { icon: 'restaurant', bg: 'bg-primary/10', color: 'text-primary', name: 'restaurant' },
+    cardiovascular: { icon: 'favorite', bg: 'bg-status-error/10', color: 'text-status-error', name: 'favorite' },
+    neurological: { icon: 'psychology', bg: 'bg-tertiary/10', color: 'text-tertiary', name: 'psychology' },
+    musculoskeletal: { icon: 'accessibility_new', bg: 'bg-primary/10', color: 'text-primary', name: 'accessibility_new' },
+    skin: { icon: 'spa', bg: 'bg-tertiary/10', color: 'text-tertiary', name: 'spa' },
+    urinary: { icon: 'water_drop', bg: 'bg-status-info/10', color: 'text-status-info', name: 'water_drop' },
+    endocrine: { icon: 'biotech', bg: 'bg-primary/10', color: 'text-primary', name: 'biotech' },
+    ent: { icon: 'hearing', bg: 'bg-status-info/10', color: 'text-status-info', name: 'hearing' },
+    ophthalmic: { icon: 'visibility', bg: 'bg-status-info/10', color: 'text-status-info', name: 'visibility' },
+    infectious: { icon: 'bug_report', bg: 'bg-status-error/10', color: 'text-status-error', name: 'bug_report' },
+    cancer: { icon: 'science', bg: 'bg-status-error/10', color: 'text-status-error', name: 'science' },
+    mental: { icon: 'sentiment_very_satisfied', bg: 'bg-tertiary/10', color: 'text-tertiary', name: 'sentiment_very_satisfied' },
+    general: { icon: 'health_and_safety', bg: 'bg-primary/10', color: 'text-primary', name: 'health_and_safety' }
+  };
+
+  const catOrder = ['respiratory', 'digestive', 'cardiovascular', 'neurological', 'musculoskeletal', 'skin', 'urinary', 'endocrine', 'ent', 'ophthalmic', 'infectious', 'cancer', 'mental', 'general'];
+
   const cards = catOrder
     .filter(c => CATEGORY_INFO[c])
     .map(c => {
       const info = CATEGORY_INFO[c];
       const n = (diseasesByCat[c] || []).length;
-      return `<a class="tile" href="${SITE}/health/${info.id}.html">
-        <h3>${esc(info.title)}</h3>
-        <p>${esc(info.subtitle)}</p>
-        <p class="cnt">${n}개 질환 · 증상/원인/예방/치료</p>
-      </a>`;
+      const icon = categoryIcons[c] || categoryIcons.general;
+      return `<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant hover:shadow-md transition-shadow">
+    <div class="${icon.bg} w-12 h-12 rounded-full flex items-center justify-center mb-4">
+      <span class="material-symbols-outlined ${icon.color}">${icon.name}</span>
+    </div>
+    <h3 class="font-label-md text-label-md text-on-surface mb-2">${esc(info.title)}</h3>
+    <p class="text-on-surface-variant text-body-md font-body-md mb-3">${esc(info.subtitle)}</p>
+    <a href="${SITE}/health/${info.id}.html" class="text-primary font-label-sm font-label-sm flex items-center gap-1 hover:underline">상세 보기 <span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
+  </div>`;
     }).join('');
 
   const body = `
 ${headerNav('health')}
-<main class="container">
-${breadcrumb([
-  { label: '홈', href: `${SITE}/` },
-  { label: '건강백과' }
-])}
-<h1>건강백과</h1>
-<p class="meta">총 ${total}개 질환 · 최종 수정일: ${TODAY}</p>
+<section class="bg-surface-container py-12 md:py-20">
+  <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+    <div class="mb-12 text-center">
+      <span class="text-label-md font-label-md text-primary uppercase tracking-wider">Health Library</span>
+      <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mt-2">건강백과</h2>
+      <p class="text-body-md font-body-md text-on-surface-variant mt-3 max-w-2xl mx-auto">${BRAND} 건강백과는 각 질환의 정의, 주요 증상, 위험 요인, 예방과 치료 방법을 카테고리별로 정리한 교육·참고 자료입니다. 원하는 계통을 선택해 질환 정보를 확인하세요.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      ${cards}
+    </div>
+  </section>
 
-<section class="card">
-  <h2>신체 부위 · 계통별 건강 정보</h2>
-  <p>${BRAND} 건강백과는 각 질환의 정의, 주요 증상, 위험 요인, 예방과 치료 방법을 카테고리별로 정리한 교육·참고 자료입니다. 원하는 계통을 선택해 질환 정보를 확인하세요.</p>
-</section>
+  <section class="py-12 md:py-20">
+    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+      <div class="mb-12 text-center">
+        <span class="text-label-md font-label-md text-primary uppercase tracking-wider">Guide</span>
+        <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mt-2">백과 활용법</h2>
+        <p class="text-body-md font-body-md text-on-surface-variant mt-3 max-w-2xl mx-auto">증상 확인부터 질환 이해까지, 건강백과를 100% 활용하는 방법을 안내합니다.
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant">
+          <h3 class="font-label-md text-label-md text-on-surface mb-2">1. 증상 확인하기</h3>
+          <p class="text-on-surface-variant text-body-md font-body-md mb-3">메인 페이지에서 증상을 선택해 가능한 질환을 빠르게 확인하세요.
+        </div>
+        <div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant">
+          <h3 class="font-label-md text-label-md text-on-surface mb-2">2. 질환 상세 정보</h3>
+          <p class="text-on-surface-variant text-body-md font-body-md mb-3">각 질환의 정의, 증상, 원인, 예방, 치료 정보를 확인하세요.
+        </div>
+        <div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant">
+          <h3 class="font-label-md text-label-md text-on-surface mb-2">3. 전문가와 상담</h3>
+          <p class="text-on-surface-variant text-body-md font-body-md mb-3">건강백과는 참고용입니다. 정확한 진단은 의료 전문가에게 받으세요.
+        </div>
+      </div>
+    </div>
+  </section>
 
-<div class="grid">${cards}</div>
+  <section class="alert py-12">
+    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+      <h3 class="font-label-md text-label-md text-on-surface mb-3">🚨 응급 상황이면 즉시 119</h3>
+      <p class="text-body-md font-body-md text-on-surface-variant">심한 가슴 통증, 호흡곤란, 편측 마비, 언어장애, 의식 저하, 심한 출혈, 자살 충동이 있으면 즉시 119(자살예방 1393, 정신건강 1577-0199)에 연락하세요.
+    </div>
+  </section>
 
-<section class="card" style="margin-top:20px">
-  <h2>백과 활용법</h2>
-  <ul>
-    <li>기본적인 질환 정보와 용어를 이해하는 데 도움을 받으세요.</li>
-    <li>증상이 있다면 <a href="${SITE}/">증상 자가진단 도구</a>로 관련 질환 가능성을 먼저 확인해 보세요.</li>
-    <li>모든 정보는 참고용입니다. 진단과 치료는 반드시 의료 전문가에게 받으세요.</li>
-  </ul>
-</section>
-
-<section class="alert">
-  <h3>🚨 응급 상황이면 즉시 119</h3>
-  <p>심한 가슴 통증, 호흡곤란, 편측 마비, 언어장애, 의식 저하, 심한 출혈, 자살 충동이 있으면 즉시 119(자살예방 1393, 정신건강 1577-0199)에 연락하세요.</p>
-</section>
-
-<a class="cta" href="${SITE}/">증상 자가진단 시작하기</a>
-
-<section class="source">
-  <p>본 건강백과는 교육적 참고 자료입니다. 정확한 진단을 위해 의료 전문가와 상담하세요. 참고 자료: 질병관리청(www.kdca.go.kr), 건강보험심사평가원(www.hira.or.kr).</p>
-  <p><a href="${SITE}/about.html">운영자 정보</a> · <a href="${SITE}/disclaimer.html">의료 면책</a> · <a href="${SITE}/privacy.html">개인정보처리방침</a></p>
-</section>
-</main>
-${footerSite()}
-</body>
-</html>`;
+  <section class="py-12 md:py-20">
+    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop text-center">
+      <a class="cta" href="${SITE}/">증상 자가진단 시작하기</a>
+      <p class="mt-6 text-body-md font-body-md text-on-surface-variant">본 건강백과는 교육적 참고 자료입니다. 정확한 진단을 위해 의료 전문가와 상담하세요. 참고 자료: 질병관리청(www.kdca.go.kr), 건강보험심사평가원(www.hira.or.kr).</p>
+      <p class="mt-4 text-body-md font-body-md text-on-surface-variant"><a href="${SITE}/about.html">운영자 정보</a> · <a href="${SITE}/disclaimer.html">의료 면책</a> · <a href="${SITE}/privacy.html">개인정보처리방침</a></p>
+    </div>
+  </section>
+`;
 
   const schema = {
     '@context': 'https://schema.org',
@@ -655,19 +691,12 @@ ${footerSite()}
     name: `${BRAND} 건강백과`,
     description: desc,
     url,
-    mainEntity: {
-      '@type': 'ItemList',
-      itemListElement: catOrder.filter(c => CATEGORY_INFO[c]).map((c, i) => ({
-        '@type': 'ListItem',
-        position: i + 1,
-        name: CATEGORY_INFO[c].title,
-        url: `${SITE}/health/${CATEGORY_INFO[c].id}.html`
-      }))
-    }
+    publisher: { '@type': 'Organization', name: BRAND },
+    dateModified: TODAY
   };
 
   fs.writeFileSync(out('health/index.html'),
-    finalize(head(`건강백과 - 질환별 증상·원인·예방·치료 정보 | ${BRAND}`, desc, url, schema) + body), 'utf8');
+    finalize(head(`${BRAND} 건강백과 - ${total}여 가지 질환 정보`, desc, url, schema) + body), 'utf8');
 }
 
 // ================= 정적 정보 페이지 =================
