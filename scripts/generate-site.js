@@ -255,17 +255,22 @@ ${json}
 <body>`;
 }
 
-function headerNav() {
-  // index.html 헤더와 100% 일치 (Tailwind 클래스 사용, 정적 페이지용으로 URL만 조정)
+function headerNav(activePage = 'home') {
+  // activePage: 'home' | 'health' | 'chronic' | 'faq'
+  const isHome = activePage === 'home';
+  const isHealth = activePage === 'health';
+  const isChronic = activePage === 'chronic';
+  const isFaq = activePage === 'faq';
+  
   return `<header class="w-full top-0 sticky z-50 bg-surface border-b border-outline-variant" role="banner">
 <div class="flex justify-between items-center max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop h-20">
 <div class="flex items-center gap-8">
 <a class="text-headline-md font-headline-md text-primary cursor-pointer" href="${SITE}/">${BRAND}</a>
 <nav class="hidden md:flex gap-6" role="navigation" aria-label="메인 메뉴">
-<a class="font-body-md text-body-md text-primary font-bold border-b-2 border-primary pb-1 cursor-pointer transition-all duration-200" href="${SITE}/">자가진단</a>
-<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer" href="${SITE}/health/">건강 백과</a>
-<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer" href="${SITE}/#chronic">만성질환 관리</a>
-<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer" href="${SITE}/#faq">FAQ</a>
+<a class="font-body-md text-body-md ${isHome ? 'text-primary font-bold border-b-2 border-primary' : 'text-on-surface-variant hover:text-primary'} pb-1 cursor-pointer transition-all duration-200" href="${SITE}/">자가진단</a>
+<a class="font-body-md text-body-md ${isHealth ? 'text-primary font-bold border-b-2 border-primary' : 'text-on-surface-variant hover:text-primary'} pb-1 cursor-pointer transition-colors duration-200" href="${SITE}/health/">건강 백과</a>
+<a class="font-body-md text-body-md ${isChronic ? 'text-primary font-bold border-b-2 border-primary' : 'text-on-surface-variant hover:text-primary'} pb-1 cursor-pointer transition-colors duration-200" href="${SITE}/#chronic">만성질환 관리</a>
+<a class="font-body-md text-body-md ${isFaq ? 'text-primary font-bold border-b-2 border-primary' : 'text-on-surface-variant hover:text-primary'} pb-1 cursor-pointer transition-colors duration-200" href="${SITE}/#faq">FAQ</a>
 </nav>
 </div>
 <div class="flex items-center gap-4">
@@ -275,10 +280,10 @@ function headerNav() {
 </div>
 <div id="mobileMenu" class="hidden md:hidden border-t border-outline-variant bg-surface">
 <nav class="flex flex-col px-margin-mobile py-4 gap-3" role="navigation" aria-label="모바일 메뉴">
-<a class="font-body-md text-body-md text-primary font-bold cursor-pointer" href="${SITE}/">자가진단</a>
-<a class="font-body-md text-body-md text-on-surface-variant cursor-pointer" href="${SITE}/health/">건강 백과</a>
-<a class="font-body-md text-body-md text-on-surface-variant cursor-pointer" href="${SITE}/#chronic">만성질환 관리</a>
-<a class="font-body-md text-body-md text-on-surface-variant cursor-pointer" href="${SITE}/#faq">FAQ</a>
+<a class="font-body-md text-body-md ${isHome ? 'text-primary font-bold' : 'text-on-surface-variant'} cursor-pointer" href="${SITE}/">자가진단</a>
+<a class="font-body-md text-body-md ${isHealth ? 'text-primary font-bold' : 'text-on-surface-variant'} cursor-pointer" href="${SITE}/health/">건강 백과</a>
+<a class="font-body-md text-body-md ${isChronic ? 'text-primary font-bold' : 'text-on-surface-variant'} cursor-pointer" href="${SITE}/#chronic">만성질환 관리</a>
+<a class="font-body-md text-body-md ${isFaq ? 'text-primary font-bold' : 'text-on-surface-variant'} cursor-pointer" href="${SITE}/#faq">FAQ</a>
 </nav>
 </div>
 </header>
@@ -383,7 +388,7 @@ function diseasePage(d) {
   const redFlags = sev.redFlags.length ? sev.redFlags : COMMON_RED_FLAGS;
 
   const body = `
-${headerNav()}
+${headerNav('health')}
 <main class="container">
 ${breadcrumb([
   { label: '홈', href: `${SITE}/` },
@@ -498,7 +503,7 @@ function categoryPage(cat) {
   const desc = `${info.title}의 증상, 원인, 위험 요인, 예방과 치료 정보를 확인하세요. ${list.length}개 질환의 건강백과를 제공합니다.`;
 
   const body = `
-${headerNav()}
+${headerNav('health')}
 <main class="container">
 ${breadcrumb([
   { label: '홈', href: `${SITE}/` },
@@ -587,7 +592,7 @@ function healthIndex() {
     }).join('');
 
   const body = `
-${headerNav()}
+${headerNav('health')}
 <main class="container">
 ${breadcrumb([
   { label: '홈', href: `${SITE}/` },
@@ -664,7 +669,7 @@ ${s.list ? `<ul>${s.list.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
 `).join('');
 
   const body = `
-${headerNav()}
+${headerNav('home')}
 <main class="container" style="max-width:780px">
 <section class="card" style="margin-top:24px">
 <h1 style="font-size:26px">${esc(title)}</h1>
