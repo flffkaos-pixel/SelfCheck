@@ -19,6 +19,12 @@ function esc(s) {
   return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
+// Cloudflare Pages가 *.html → 확장자 없는 URL로 308 리다이렉트하므로,
+// 사이트 URL에서 .html을 제거해 canonical/내부 링크를 정규화한다.
+function finalize(s) {
+  return String(s).replace(/(https:\/\/symptomcheck\.pages\.dev\/[^"'\s<>]+?)\.html/g, '$1');
+}
+
 // ---- 카테고리 표준화 ----
 const CAT_MAP = {
   '호흡기': '호흡기', '소화기': '소화기', '심혈관': '심혈관',
@@ -356,7 +362,7 @@ ${footerSite()}
   };
 
   fs.writeFileSync(out(`diseases/${diseaseSlugs[d.id]}.html`),
-    head(`${d.name} - 증상, 위험 요인, 예방과 치료 | ${BRAND}`, desc, url, schema) + body, 'utf8');
+    finalize(head(`${d.name} - 증상, 위험 요인, 예방과 치료 | ${BRAND}`, desc, url, schema) + body), 'utf8');
 }
 
 // ================= 카테고리 랜딩 페이지 =================
@@ -435,7 +441,7 @@ ${footerSite()}
   };
 
   fs.writeFileSync(out(`health/${info.id}.html`),
-    head(`${info.title} - 증상, 원인, 예방 정보 | ${BRAND} 건강백과`, desc, url, schema), 'utf8');
+    finalize(head(`${info.title} - 증상, 원인, 예방 정보 | ${BRAND} 건강백과`, desc, url, schema)), 'utf8');
 }
 
 // ================= 건강백과 홈 =================
@@ -516,7 +522,7 @@ ${footerSite()}
   };
 
   fs.writeFileSync(out('health/index.html'),
-    head(`건강백과 - 질환별 증상·원인·예방·치료 정보 | ${BRAND}`, desc, url, schema), 'utf8');
+    finalize(head(`건강백과 - 질환별 증상·원인·예방·치료 정보 | ${BRAND}`, desc, url, schema)), 'utf8');
 }
 
 // ================= 정적 정보 페이지 =================
@@ -556,7 +562,7 @@ ${footerSite()}
     dateModified: date
   };
 
-  fs.writeFileSync(out(file), head(`${title} | ${BRAND}`, desc, url, schema) + body, 'utf8');
+  fs.writeFileSync(out(file), finalize(head(`${title} | ${BRAND}`, desc, url, schema) + body), 'utf8');
 }
 
 // ---- About ----
@@ -606,7 +612,7 @@ ${footerSite()}
     publisher: { '@type': 'Organization', name: BRAND, url: SITE }
   };
   fs.writeFileSync(out('about.html'),
-    head(`서비스 소개 - ${BRAND}`, `${BRAND} 건강 자가진단 도구와 건강백과를 소개합니다. 개인정보 보호 원칙과 콘텐츠 작성 기준을 안내합니다.`, url, schema) + body, 'utf8');
+    finalize(head(`서비스 소개 - ${BRAND}`, `${BRAND} 건강 자가진단 도구와 건강백과를 소개합니다. 개인정보 보호 원칙과 콘텐츠 작성 기준을 안내합니다.`, url, schema) + body), 'utf8');
 }
 
 // ================= 실행 =================
@@ -696,7 +702,7 @@ ${urls.map(u => `  <url>
   </url>`).join('\n')}
 </urlset>
 `;
-  fs.writeFileSync(out('sitemap.xml'), xml, 'utf8');
+  fs.writeFileSync(out('sitemap.xml'), finalize(xml), 'utf8');
 }
 
 function makeFeeds() {
@@ -752,8 +758,8 @@ ${items.slice(0, 20).map(i => `    <item>
   </channel>
 </rss>
 `;
-  fs.writeFileSync(out('rss.xml'), rss, 'utf8');
-  fs.writeFileSync(out('feed.xml'), feed, 'utf8');
+  fs.writeFileSync(out('rss.xml'), finalize(rss), 'utf8');
+  fs.writeFileSync(out('feed.xml'), finalize(feed), 'utf8');
 }
 
 makeSitemap();

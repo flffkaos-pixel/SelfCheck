@@ -22,10 +22,10 @@
 ├── health/             # 건강백과 홈 + 14개 카테고리 랜딩
 ├── diseases/           # 질환별 상세 페이지 (205개)
 ├── research/           # 건강 가이드 아티클
-├── about.html          # 서비스 소개 / 운영 정보
-├── privacy.html        # 개인정보처리방침
-├── terms.html          # 이용약관
-├── disclaimer.html     # 의료 면책
+├── about.html          # 서비스 소개 / 운영 정보 (URL: /about)
+├── privacy.html        # 개인정보처리방침 (URL: /privacy)
+├── terms.html          # 이용약관 (URL: /terms)
+├── disclaimer.html     # 의료 면책 (URL: /disclaimer)
 ├── sitemap.xml
 ├── robots.txt
 └── rss.xml / feed.xml
