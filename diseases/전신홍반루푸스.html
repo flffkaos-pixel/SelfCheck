@@ -15,6 +15,54 @@
 <meta property="og:locale" content="ko_KR"/>
 <meta property="og:image" content="https://symptomcheck.pages.dev/og-image.png"/>
 <meta name="twitter:card" content="summary_large_image"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+<script>
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "primary": "#00408b",
+          "surface": "#fcf8ff",
+          "surface-container": "#efecff",
+          "surface-container-low": "#f5f2ff",
+          "surface-container-high": "#e8e6ff",
+          "surface-container-highest": "#d8d6ff",
+          "surface-dim": "#d8d6ff",
+          "surface-tint": "#00408b",
+          "surface-variant": "#e1dfff",
+          "surface-container-lowest": "#fff",
+          "on-surface": "#17173d",
+          "on-surface-variant": "#424752",
+          "on-primary": "#ffffff",
+          "on-primary-container": "#bfd2ff",
+          "on-primary-fixed": "#001a41",
+          "on-primary-fixed-variant": "#004493",
+          "primary-container": "#adc7ff",
+          "primary-fixed": "#dee0ff",
+          "primary-fixed-dim": "#adc7ff",
+          "primary": "#00408b",
+          "primary-fixed": "#dee0ff",
+          "outline": "#727784",
+          "outline-variant": "#c2c7d1",
+          "text-primary": "#00408b",
+          "text-on-surface": "#17173d",
+          "text-on-surface-variant": "#424752",
+          "text-on-primary": "#ffffff",
+          "text-primary-fixed": "#001a41",
+          "text-on-primary-fixed": "#ffffff",
+        },
+        fontFamily: {
+          sans: ['Manrope', 'sans-serif'],
+          'material-symbols': ['Material Symbols Outlined', 'sans-serif']
+        }
+      }
+    }
+  }
+</script>
+
 <style>
 :root{--primary:#00408b;--primary-light:#e0eeff;--ink:#17173d;--muted:#5b6070;--line:#e2e4ee;--bg:#f7f8fc;--card:#ffffff;--red:#c62828;--orange:#ef6c00}
 *{margin:0;padding:0;box-sizing:border-box}

@@ -246,6 +246,9 @@ function head(title, desc, canonical, schema) {
 <meta property="og:locale" content="ko_KR"/>
 <meta property="og:image" content="${SITE}/og-image.png"/>
 <meta name="twitter:card" content="summary_large_image"/>
+${TAILWIND_CDN}
+${GOOGLE_FONTS}
+${TAILWIND_CONFIG}
 <style>${CSS}</style>
 ${json}
 </head>
