@@ -105,6 +105,16 @@ nav.main{display:flex;gap:16px;flex-wrap:wrap}
 nav.main a{color:var(--ink);font-size:15px;font-weight:600}
 nav.main a:hover{color:var(--primary);text-decoration:none}
 .breadcrumb{font-size:13px;color:var(--muted);margin:24px 0 8px}
+
+/* index.html과 동일한 로고/헤드라인 스타일 강제 적용 */
+.text-headline-md{font-size:1.5rem}
+.font-headline-md{font-weight:600;line-height:2rem}
+.text-body-md{font-size:1rem}
+.font-body-md{font-weight:500}
+.text-label-sm{font-size:0.875rem}
+.font-label-sm{font-weight:500}
+.text-label-md{font-size:1rem}
+.font-label-md{font-weight:600}
 .breadcrumb a{color:var(--muted)}
 .breadcrumb a:hover{color:var(--primary)}
 h1{font-size:30px;line-height:1.35;margin:8px 0 12px}
