@@ -441,7 +441,7 @@ ${footerSite()}
   };
 
   fs.writeFileSync(out(`health/${info.id}.html`),
-    finalize(head(`${info.title} - 증상, 원인, 예방 정보 | ${BRAND} 건강백과`, desc, url, schema)), 'utf8');
+    finalize(head(`${info.title} - 증상, 원인, 예방 정보 | ${BRAND} 건강백과`, desc, url, schema) + body), 'utf8');
 }
 
 // ================= 건강백과 홈 =================
@@ -522,7 +522,7 @@ ${footerSite()}
   };
 
   fs.writeFileSync(out('health/index.html'),
-    finalize(head(`건강백과 - 질환별 증상·원인·예방·치료 정보 | ${BRAND}`, desc, url, schema)), 'utf8');
+    finalize(head(`건강백과 - 질환별 증상·원인·예방·치료 정보 | ${BRAND}`, desc, url, schema) + body), 'utf8');
 }
 
 // ================= 정적 정보 페이지 =================
