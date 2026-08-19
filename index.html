@@ -50,7 +50,6 @@
 <meta name="google-site-verification" content="90ObN9YY1jH6ZHRfL3tGx5HvKoHC8boT6jdFhbSe80s" />
 <link rel="sitemap" type="application/xml" title="Sitemap" href="https://symptomcheck.pages.dev/sitemap.xml" />
 <link rel="alternate" type="application/rss+xml" title="HealSense RSS Feed" href="https://symptomcheck.pages.dev/feed.xml" />
-<meta name="google-site-verification" content="0000000000000000000000000000000000000000">
 
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
@@ -335,7 +334,7 @@
 <span class="text-headline-md font-headline-md text-primary cursor-pointer" onclick="App.goToStep(0)">HealSense</span>
 <nav class="hidden md:flex gap-6">
 <a class="font-body-md text-body-md text-primary font-bold border-b-2 border-primary pb-1 cursor-pointer transition-all duration-200" href="#checker">자가진단</a>
-    <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer" href="#encyclopedia">건강 백과</a>
+    <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer" href="/health/">건강 백과</a>
 <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer" href="#chronic">만성질환 관리</a>
 <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer" href="#faq">FAQ</a>
 </nav>
@@ -348,7 +347,7 @@
 <div id="mobileMenu" class="hidden md:hidden border-t border-outline-variant bg-surface">
 <nav class="flex flex-col px-margin-mobile py-4 gap-3">
 <a class="font-body-md text-body-md text-primary font-bold cursor-pointer" href="#checker">자가진단</a>
-    <a class="font-body-md text-body-md text-on-surface-variant cursor-pointer" href="#encyclopedia">건강 백과</a>
+    <a class="font-body-md text-body-md text-on-surface-variant cursor-pointer" href="/health/">건강 백과</a>
 <a class="font-body-md text-body-md text-on-surface-variant cursor-pointer" href="#chronic">만성질환 관리</a>
 <a class="font-body-md text-body-md text-on-surface-variant cursor-pointer" href="#faq">FAQ</a>
 </nav>
@@ -733,20 +732,6 @@
 
 <div id="resultsArea" class="space-y-4 max-w-4xl mx-auto"></div>
 
-<div id="productArea" class="hidden max-w-4xl mx-auto mt-8">
-  <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-5 md:p-6">
-    <div class="flex items-center gap-2 mb-1">
-      <span class="material-symbols-outlined text-primary text-[22px]">shopping_bag</span>
-      <h4 class="font-label-md text-label-md text-on-surface" data-i18n="product_title">건강보조식품 추천</h4>
-    </div>
-    <p class="text-label-sm font-label-sm text-on-surface-variant mb-4">진단 결과와 관련된 건강기능식품을 참고용으로 안내합니다. (질병 치료 목적이 아님)</p>
-    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-    <p class="text-label-sm font-label-sm text-on-surface-variant mt-4 pt-4 border-t border-outline-variant leading-relaxed">
-      <strong>제휴 안내:</strong> 본 페이지는 네이버 쇼핑 커넥트 및 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다. 제공되는 상품 정보는 건강 참고용이며, 의학적 진단·치료를 대체하지 않습니다. 구매 전 의료 전문가와 상담하시기 바랍니다.
-    </p>
-  </div>
-</div>
-
 <div id="resultActions" class="hidden flex flex-col sm:flex-row justify-center gap-3 mt-10">
   <button onclick="App.goToStep(2)" class="bg-surface-container-lowest text-primary border border-primary px-6 py-3 rounded-lg font-label-md text-label-md hover:bg-primary-fixed-dim transition-all flex items-center justify-center gap-2 active:scale-95">
     <span class="material-symbols-outlined text-[18px]">edit</span> <span data-i18n="edit_symptoms">증상 수정</span>
@@ -985,6 +970,7 @@
     <span class="text-label-md font-label-md text-primary uppercase tracking-wider">Health Encyclopedia</span>
     <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mt-2" data-i18n="lib_title">건강 백과</h2>
     <p class="text-body-md font-body-md text-on-surface-variant mt-3 max-w-2xl mx-auto" data-i18n="lib_desc">질환별 상세 정보, 증상, 위험 요인, 예방법 및 치료 옵션을 제공합니다.</p>
+    <a href="/health/" class="inline-block mt-5 bg-primary text-on-primary px-6 py-3 rounded-lg font-label-md text-label-md shadow hover:bg-primary-container transition-all">전체 건강백과 205개 질환 보기 <span class="material-symbols-outlined align-middle text-[18px]">arrow_forward</span></a>
   </div>
 
   <div class="space-y-4" id="encyclopediaContent">
@@ -1654,8 +1640,7 @@
     <p class="text-on-surface-variant font-label-md text-label-md max-w-md">증상 기반 건강 자가진단 도구. 본 사이트는 의학적 진단을 제공하지 않으며, 모든 결과는 참고용입니다.</p>
     <p class="text-on-surface-variant font-label-sm font-label-sm mt-3">© 2026 HealSense. 응급 상황 시 119로 즉시 연락하세요.</p>
     <div class="mt-4 p-3 bg-surface-container-low rounded-lg text-label-sm font-label-sm text-on-surface-variant leading-relaxed">
-      <p><strong>제휴(광고) 표시:</strong> 본 사이트는 네이버 쇼핑 커넥트 및 쿠팡 파트너스 활동의 일환으로, 상품 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제공되는 모든 정보는 건강 참고용이며 의학적 진단·치료를 대체하지 않습니다.</p>
-      <p class="mt-2">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      <p><strong>건강백과:</strong> <a href="/health/" class="text-primary hover:underline">전체 질환 정보</a> · <a href="/about.html" class="text-primary hover:underline">서비스 소개</a></p>
     </div>
   </div>
   <div class="grid grid-cols-2 sm:grid-cols-3 gap-8">
@@ -1669,16 +1654,17 @@
     <div>
       <h5 class="font-bold text-on-surface mb-4">정보</h5>
       <ul class="flex flex-col gap-2">
-        <li><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="#encyclopedia">건강 백과</a></li>
+        <li><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="/health/">건강 백과</a></li>
         <li><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="#chronic">만성질환</a></li>
+        <li><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="/about.html">서비스 소개</a></li>
       </ul>
     </div>
     <div>
       <h5 class="font-bold text-on-surface mb-4">법적 고지</h5>
       <ul class="flex flex-col gap-2">
-        <li><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors cursor-pointer" onclick="App.showLegal('privacy')">개인정보처리방침</a></li>
-        <li><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors cursor-pointer" onclick="App.showLegal('terms')">이용약관</a></li>
-        <li><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors cursor-pointer underline" onclick="App.showLegal('disclaimer')">의료 면책</a></li>
+        <li><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="/privacy.html">개인정보처리방침</a></li>
+        <li><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="/terms.html">이용약관</a></li>
+        <li><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors cursor-pointer underline" href="/disclaimer.html">의료 면책</a></li>
       </ul>
     </div>
   </div>
@@ -2964,9 +2950,6 @@ const Lang = {
     diagnose_btn:'진단 시작',
     result_title:'진단 결과',
     matching:'증상을 매칭하고 있습니다...',
-    product_title:'건강보조식품 추천',
-    product_desc:'진단 결과와 관련된 건강기능식품을 참고용으로 안내합니다. (질병 치료 목적이 아님)',
-    product_disclaimer:'제휴 안내: 본 페이지는 네이버 쇼핑 커넥트 및 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다. 제공되는 상품 정보는 건강 참고용이며, 의학적 진단·치료를 대체하지 않습니다. 구매 전 의료 전문가와 상담하시기 바랍니다.',
     edit_symptoms:'증상 수정', restart:'처음부터 다시',
     important_notice:'중요 안내',
     notice_text:'이 결과는 증상 매칭 기반 참고용 진단입니다. 정확한 진단을 위해 반드시 의료기관을 방문하세요. 증상이 심각하거나 악화되는 경우 즉시 응급실(119)에 연락하십시오.',
@@ -3038,9 +3021,6 @@ const Lang = {
     diagnose_btn:'Start Diagnosis',
     result_title:'Diagnosis Results',
     matching:'Matching your symptoms...',
-    product_title:'Recommended Supplements',
-    product_desc:'Health supplements related to your results for reference only (not for disease treatment).',
-    product_disclaimer:'Affiliate disclosure: This page contains affiliate links to Coupang and Naver Shopping. We may earn a commission at no extra cost to you. Product information is for reference only and does not replace medical advice. Consult a healthcare professional before purchase.',
     edit_symptoms:'Edit Symptoms', restart:'Start Over',
     important_notice:'Important Notice',
     notice_text:'These results are based on symptom matching for reference only. Please visit a medical facility for an accurate diagnosis. If symptoms are severe or worsen, contact emergency services immediately.',
@@ -3321,94 +3301,7 @@ const Lang = {
     name_d193:'Hearing Loss (ENT)',desc_d193:'Reduced hearing acuity. Conductive (outer/middle ear) vs sensorineural (cochlea/nerve). Causes: noise, aging, drugs, infection, genetics.',action_d193:'Audiometry. Treat cause (infection, otosclerosis). Hearing aids. Cochlear implant (severe/sensorineural). Noise protection. Avoid ototoxics.'
   }
 };
-/* ============================================
-   - 네이버 쇼핑 커넥트 / 쿠팡 파트너스
-   - categories 배열: 질환의 category 필드와 매칭됨
-   ============================================ */
 
-const Products = {
-  items: [
-    // 네이버 쇼핑 (6개)
-    { id:'p1',  name:'장 건강 프로바이오틱스',  platform:'naver',  url:'https://search.shopping.naver.com/search/all?query=%ED%94%84%EB%A1%9C%EB%B0%94%EC%9D%B4%EC%98%A4%ED%8B%B1%EC%8A%A4+%EC%9E%A5%EA%B1%B4%EA%B0%95',  categories:['소화기','여성/생식'],                       tags:['과민성대장','변비','설사','소화불량'] },
-    { id:'p2',  name:'오메가-3 (rTG 고농축)',  platform:'naver',  url:'https://search.shopping.naver.com/search/all?query=%EC%98%A4%EB%A9%94%EA%B0%803+rTG+%EA%B3%A0%EB%86%8D%EC%B6%95',   categories:['심혈관','신경계'],                          tags:['고혈압','동맥경화','치매','건조안'] },
-    { id:'p3',  name:'루테인 + 아스타잔틴',   platform:'naver',  url:'https://search.shopping.naver.com/search/all?query=%EB%A3%A8%ED%85%8C%EC%9D%B8+%EC%95%84%EC%8A%A4%ED%83%80%EC%9E%94%ED%8B%B4',   categories:['안과'],                                    tags:['황반변성','안구건조','시력저하'] },
-    { id:'p4',  name:'MSM+글루코사민 관절', platform:'naver', url:'https://search.shopping.naver.com/search/all?query=MSM+%EA%B8%80%EB%A3%A8%EC%BD%94%EC%82%AC%EB%AF%BC+%EA%B4%80%EC%A0%88', categories:['근골격계'],                                tags:['퇴행성관절염','관절통','디스크','골다공증'] },
-    { id:'p5',  name:'수면·스트레스 마그네슘',   platform:'naver',  url:'https://search.shopping.naver.com/search/all?query=%EB%A7%88%EA%B7%B8%EB%84%A4%EC%8A%98+%EC%88%98%EB%A9%B4+%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%8A%A4',  categories:['정신','신경계','내분비/대사'],                tags:['불면증','우울','편두통','근육경련'] },
-    { id:'p6',  name:'콜라겐+비오틴 종합',     platform:'naver',  url:'https://search.shopping.naver.com/search/all?query=%EC%BD%9C%EB%9D%BC%EA%B2%90+%EB%B9%84%EC%98%A4%ED%8B%B4',  categories:['피부','근골격계'],                          tags:['아토피','건조','탈모','관절'] },
-
-    // 쿠팡 파트너스 (6개)
-    { id:'p7',  name:'프리미엄 종합비타민',     platform:'coupang', url:'https://www.coupang.com/np/search?q=%ED%94%84%EB%A6%AC%EB%AF%B8%EC%97%84+%EC%A2%85%ED%95%A9%EB%B9%84%ED%83%80%EB%AF%BC', categories:['내분비/대사','정신','감염'],    tags:['피로','만성피로','감기','면역'] },
-    { id:'p8',  name:'항산화 비타민C+E',       platform:'coupang', url:'https://www.coupang.com/np/search?q=%EB%B9%84%ED%83%80%EB%AF%BCC+%EB%B9%84%ED%83%80%EB%AF%BCE+%ED%95%AD%EC%82%B0%ED%99%94', categories:['피부','감염','암'],                tags:['감기','피부','항산화','면력'] },
-    { id:'p9',  name:'비타민D3 5000IU + K2',   platform:'coupang', url:'https://www.coupang.com/np/search?q=%EB%B9%84%ED%83%80%EB%AF%BCD3+5000IU+K2', categories:['근골격계','내분비/대사','정신'],   tags:['골다공증','우울','피로','면역'] },
-    { id:'p10', name:'밀크시슬 간 건강',        platform:'coupang', url:'https://www.coupang.com/np/search?q=%EB%B0%80%ED%81%AC%EC%8B%9C%EC%8A%AC+%EA%B0%84+%EA%B1%B4%EA%B0%95', categories:['소화기'],                          tags:['지방간','간수치','음주','피로'] },
-    { id:'p11', name:'코큐텐(CoQ10) + PQQ',    platform:'coupang', url:'https://www.coupang.com/np/search?q=%EC%BD%94%EC%BD%94%ED%85%90+CoQ10+PQQ', categories:['심혈관','내분비/대사'],            tags:['심장','고혈압','항암제 복용 후','피로'] },
-    { id:'p12', name:'레시틴(인지질) 두뇌 영양',  platform:'coupang', url:'https://www.coupang.com/np/search?q=%EB%A0%88%EC%8B%9C%ED%8B%B0+%EC%9D%B8%EC%A7%80%EC%A7%88+%EB%91%90%EB%87%8C+%EC%98%81%EC%96%91', categories:['신경계','정신'],                 tags:['기억력','치매','ADHD','학생'] },
-
-    // 네이버 쇼핑 추가 (5개)
-    // 네이버 쇼핑 추가 (5개)
-    { id:'p13', name:'멀티비타민 미네랄 종합',     platform:'naver',  url:'https://search.shopping.naver.com/search/all?query=%EB%A9%80%ED%8B%B0%EB%B9%84%ED%83%80%EB%AF%BC+%EB%AF%B8%EB%84%A4%EB%9E%84',  categories:['내분비/대사','감염','정신'],           tags:['피로','만성피로','면역','스트레스'] },
-    { id:'p14', name:'철분 빈혈 보충',    platform:'naver',  url:'https://search.shopping.naver.com/search/all?query=%EC%B2%A0%EB%B6%84+%EB%B9%88%ED%98%88+%EC%98%81%EC%96%91%EC%A0%9C',  categories:['내분비/대사','여성/생식'],             tags:['빈혈','어지러움','생리통','피로'] },
-    { id:'p15', name:'소화효소 + 유산균',          platform:'naver',  url:'https://search.shopping.naver.com/search/all?query=%EC%86%8C%ED%99%94%ED%9A%A8%EC%86%8C+%EC%9C%A0%EC%82%B0%EA%B7%A0',  categories:['소화기','감염'],                      tags:['과민성대장','소화불량','변비','면역'] },
-    { id:'p16', name:'울금(강황) 커큐민 관절',      platform:'naver',  url:'https://search.shopping.naver.com/search/all?query=%EA%B0%95%ED%99%A9+%EC%BB%A4%ED%81%90%EB%AF%BC+%EA%B4%80%EC%A0%88',  categories:['근골격계','소화기'],                  tags:['관절염','통풍','소화불량','염증'] },
-    { id:'p17', name:'프로폴리스 구강 면역',        platform:'naver',  url:'https://search.shopping.naver.com/search/all?query=%ED%94%84%EB%A1%9C%ED%8F%B4%EB%A6%AC%EC%8A%A4+%EA%B5%AC%EA%B0%95+%EB%A9%B4%EC%97%AD',  categories:['호흡기','감염','이비인후'],            tags:['감기','인후통','편도염','구내염'] },
-
-    // 쿠팡 파트너스 추가 (3개)
-    { id:'p18', name:'닥터루템 수용성 리포좀 커큐민',  platform:'coupang', url:'https://link.coupang.com/a/ezfvJW7obc', categories:['근골격계','소화기','심혈관'], tags:['관절염','염증','항산화','면역'] },
-    { id:'p19', name:'종근당 침향환 골드',            platform:'coupang', url:'https://link.coupang.com/a/ezfxqgBDOu', categories:['내분비/대사','정신','호흡기'],  tags:['피로','면역','기력','스트레스','만성피로'] },
-    { id:'p20', name:'아나파랙틴 관절엔 UP',          platform:'coupang', url:'https://link.coupang.com/a/ezfCrp5MXc', categories:['근골격계'],                    tags:['관절염','연골','퇴행성관절염','관절통'] },
-
-    // 네이버 쇼핑 추가 (2개)
-    { id:'p21', name:'히알루론산 피부 영양제',      platform:'naver',  url:'https://naver.me/5o0ZWXsX',           categories:['피부'],                               tags:['피부건조','건조','주름','노화'] },
-    { id:'p22', name:'모기퇴치기',                 platform:'naver',  url:'https://naver.me/5DZnfXBG',           categories:['감염'],                               tags:['모기','말라리아','뎅기열','일본뇌염'] }
-  ],
-
-  // 진단 결과 질환 배열 → 관련 제품 3개 추출
-  match(diseases) {
-    if (!diseases || diseases.length === 0) return [];
-    const scored = this.items.map(p => {
-      let score = 0;
-      diseases.forEach((d, idx) => {
-        if (p.categories.includes(d.category)) {
-          score += (diseases.length - idx) * 2;
-        }
-        if (d.name && p.tags.some(t => d.name.includes(t) || t.includes(d.name))) {
-          score += 3;
-        }
-      });
-      return { ...p, score };
-    });
-    return scored.filter(p => p.score > 0).sort((a,b) => b.score - a.score).slice(0, 3);
-  },
-
-  render(matched) {
-    const area = document.getElementById('productArea');
-    const grid = document.getElementById('productGrid');
-    if (!matched || matched.length === 0) {
-      area.classList.add('hidden');
-      return;
-    }
-    area.classList.remove('hidden');
-    const platformMeta = {
-      naver:  { label:'네이버 쇼핑', color:'bg-[#03C75A] hover:bg-[#02b04f]', icon:'shopping_bag',  text:'text-on-primary' },
-      coupang:{ label:'쿠팡',         color:'bg-[#FF6B00] hover:bg-[#e66000]', icon:'shopping_cart', text:'text-on-primary' }
-    };
-    grid.innerHTML = matched.map(p => {
-      const m = platformMeta[p.platform];
-      return `<div class="bg-surface-container-low border border-outline-variant rounded-xl p-4 flex flex-col">
-        <div class="flex items-center gap-1.5 mb-2">
-          <span class="material-symbols-outlined text-primary text-[18px]">${m.icon}</span>
-          <span class="text-label-sm font-label-sm text-on-surface-variant">${m.label} 제휴</span>
-        </div>
-        <h5 class="font-label-md text-label-md text-on-surface mb-3 flex-grow">${p.name}</h5>
-        <a href="${p.url}" target="_blank" rel="noopener noreferrer nofollow sponsored"
-           class="${m.color} ${m.text} text-label-md font-label-md px-3 py-2 rounded-lg flex items-center justify-center gap-1 transition-colors">
-          <span>보러가기</span>
-          <span class="material-symbols-outlined text-[16px]">arrow_outward</span>
-        </a>
-      </div>`;
-    }).join('');
-  }
-};
 
 /* ============================================
    App - 자가진단 애플리케이션
@@ -3706,9 +3599,7 @@ var App = {
       const hpStr = hpParts.length ? ` (${hpParts.join(', ')})` : '';
       const durLabels = { '1-3':'1~3일','4-7':'4~7일','8-14':'1~2주','15-30':'2주~1개월','31+':'1개월↑' };
       summary.textContent = Lang.l('found_results').replace('{0}', filtered.length).replace('{1}', selected.length).replace('{2}', hpStr);
-      this.renderResults(filtered);
-      Products.render(Products.match(filtered));
-      actions.classList.remove('hidden');
+      this.renderResults(filtered);      actions.classList.remove('hidden');
     }, 1200);
   },
 
@@ -3795,7 +3686,6 @@ var App = {
     this.updateCategoryUI();
     this.updateSelectedTags();
     document.getElementById('resultsArea').innerHTML = '';
-    document.getElementById('productArea').classList.add('hidden');
     document.getElementById('resultActions').classList.add('hidden');
     document.getElementById('symptomSearch').value = '';
     this.goToStep(0);

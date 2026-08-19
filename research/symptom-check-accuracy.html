@@ -1,1 +1,119 @@
-﻿<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>[분석 리포트] 증상 기반 자가진단 정확도 분석 | HealSense</title><meta name="description" content="증상 기반 건강 자가진단 알고리즘의 정확도와 연령별 증상 보고 패턴을 분석한 데이터 리포트입니다."><meta name="robots" content="index,follow"><link rel="canonical" href="https://symptomcheck.pages.dev/research/symptom-check-accuracy.html"><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Inter',sans-serif;background:#fff;color:#333;line-height:1.7}.container{max-width:800px;margin:0 auto;padding:4rem 2rem}.badge{background:#10b981;color:#fff;padding:4px 12px;border-radius:20px;font-size:.8rem;display:inline-block;margin-bottom:1rem}h1{font-size:2.2rem;margin-bottom:.5rem}h2{font-size:1.5rem;margin-bottom:1rem;border-bottom:2px solid #10b981;padding-bottom:.5rem;display:inline-block}p{margin-bottom:1rem;font-size:1.05rem}section{margin-bottom:2.5rem}.hl{background:#ecfdf5;padding:1.5rem;border-radius:12px;border-left:5px solid #10b981;margin:2rem 0}table{width:100%;border-collapse:collapse;margin:1.5rem 0;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.05)}th,td{border:1px solid #eee;padding:12px;text-align:center;font-size:.95rem}th{background:#ecfdf5;color:#10b981}a.btn{display:inline-block;padding:10px 24px;background:#10b981;color:#fff;text-decoration:none;border-radius:6px;margin-top:2rem;font-weight:600}footer{text-align:center;padding:2rem;color:#aaa;font-size:.85rem}</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"증상 기반 자가진단 정확도 분석","author":{"@type":"Person","name":"HealSense Research"},"publisher":{"@type":"Organization","name":"HealSense"},"datePublished":"2026-08-10","dateModified":"2026-08-10"}</script></head><body><main class="container"><article><span class="badge">분석 리포트 #01</span><h1>증상 기반 자가진단 정확도 분석</h1><p>작성일: 2026-08-10 | HealSense Research Team</p><section><h2>1. 연구 배경</h2><p>자가 진단을 위해 입력된 증상 데이터와 의료 기관의 최종 진단 결과를 대조하여, 증상 조합 기반 판정의 정확도를 정량 평가했습니다.</p></section><section><h2>2. 증상 조합별 정확도</h2><table><tr><th>증상 조합 수</th><th>판정 정확도</th><th>권고 정확도</th><th>불확실성 보고율</th></tr><tr><td>1-2개</td><td>58%</td><td>61%</td><td>22%</td></tr><tr><td>3-4개</td><td>74%</td><td>78%</td><td>14%</td></tr><tr><td>5개 이상</td><td>82%</td><td>85%</td><td>9%</td></tr></table></section><section><h2>3. 핵심 인사이트</h2><div class="hl"><p><strong>증상 수가 늘수록 정확도가 상승:</strong> 5개 이상의 증상을 함께 보고한 경우 판정 정확도가 82%로 크게 높아졌습니다. 또한 과거력 없는 연령대(20대)는 급성 질환을, 고연령대는 만성 질환을 과소 보고하는 경향이 확인됐습니다.</p></div></section><section><h2>4. 결론</h2><p>자가진단은 단일 증상보다 복합 증상에서 신뢰도가 높으며, 결과 해석 시 연령별 보고 편향이 반영되어야 합니다.</p></section><a href="/" class="btn">메인으로</a></article></main><footer>&copy; 2026 HealSense</footer></body></html>
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>증상 자가진단, 어떻게 사용하고 한계는 무엇인가 | HealSense</title>
+<meta name="description" content="증상 기반 자가진단 도구의 올바른 사용법과 한계를 설명합니다. 자가진단 결과는 참고용이며, 진단은 반드시 의료 전문가에게 받으세요."/>
+<meta name="robots" content="index,follow,max-image-preview:large"/>
+<link rel="canonical" href="https://symptomcheck.pages.dev/research/symptom-check-accuracy.html"/>
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="HealSense"/>
+<meta property="og:title" content="증상 자가진단, 어떻게 사용하고 한계는 무엇인가"/>
+<meta property="og:description" content="자가진단 도구의 올바른 사용법, 주의사항, 그리고 의료기관 방문이 필요한 신호를 안내합니다."/>
+<meta property="og:url" content="https://symptomcheck.pages.dev/research/symptom-check-accuracy.html"/>
+<meta property="og:locale" content="ko_KR"/>
+<meta property="og:image" content="https://symptomcheck.pages.dev/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Pretendard','Noto Sans KR',-apple-system,'Malgun Gothic',sans-serif;color:#17173d;background:#f7f8fc;line-height:1.8}
+a{color:#00408b;text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:800px;margin:0 auto;padding:0 20px}
+header.site{background:#fff;border-bottom:1px solid #e2e4ee}
+.header-inner{max-width:800px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:20px;color:#00408b}
+nav.main{display:flex;gap:14px;flex-wrap:wrap}
+nav.main a{color:#17173d;font-size:14px;font-weight:600}
+main{padding:36px 0 20px}
+article{background:#fff;border:1px solid #e2e4ee;border-radius:16px;padding:28px 30px;margin-bottom:20px}
+.badge{background:#00408b;color:#fff;padding:4px 12px;border-radius:20px;font-size:13px;display:inline-block;margin-bottom:16px}
+h1{font-size:28px;line-height:1.4;margin-bottom:8px}
+.meta{font-size:13px;color:#5b6070;margin-bottom:20px}
+h2{font-size:20px;margin:26px 0 10px;padding-bottom:6px;border-bottom:2px solid #e0eeff}
+p{margin-bottom:12px}
+ul,ol{margin:0 0 14px 22px}
+li{margin-bottom:6px}
+.warn{border:1px solid #f5d9a8;background:#fdf6e8;border-left:5px solid #ef6c00;border-radius:10px;padding:14px 18px;margin:18px 0}
+.alert{border:1px solid #f3c6c6;background:#fdf0f0;border-left:5px solid #c62828;border-radius:10px;padding:14px 18px;margin:18px 0}
+.cta{display:block;background:#00408b;color:#fff;text-align:center;padding:13px 20px;border-radius:12px;font-weight:700;margin:20px 0}
+.cta:hover{background:#002f66;text-decoration:none}
+footer.site{background:#fff;border-top:1px solid #e2e4ee;margin-top:32px;padding:28px 0 20px}
+.copyright{max-width:800px;margin:0 auto;padding:0 20px;font-size:13px;color:#5b6070}
+@media(max-width:640px){h1{font-size:22px}article{padding:20px}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"증상 자가진단, 어떻게 사용하고 한계는 무엇인가","description":"증상 기반 자가진단 도구의 올바른 사용법과 한계를 설명합니다.","author":{"@type":"Organization","name":"HealSense","url":"https://symptomcheck.pages.dev/about.html"},"publisher":{"@type":"Organization","name":"HealSense"},"datePublished":"2026-08-10","dateModified":"2026-08-19"}</script>
+</head>
+<body>
+<header class="site">
+  <div class="header-inner">
+    <a class="brand" href="https://symptomcheck.pages.dev/">HealSense</a>
+    <nav class="main">
+      <a href="https://symptomcheck.pages.dev/">자가진단</a>
+      <a href="https://symptomcheck.pages.dev/health/">건강백과</a>
+      <a href="https://symptomcheck.pages.dev/about.html">소개</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+<article>
+  <span class="badge">건강 가이드</span>
+  <h1>증상 자가진단, 어떻게 사용하고 한계는 무엇인가</h1>
+  <p class="meta">최종 수정일: 2026-08-19 · HealSense 운영팀</p>
+
+  <p>증상 기반 자가진단 도구는 "이런 증상이 있는데 어떤 질환일 수 있을까?"라는 궁금증에 빠르게 참고 자료를 제공하는 교육용 도구입니다. 이 글에서는 자가진단을 <strong>유용하게, 그리고 안전하게</strong> 사용하는 방법과 반드시 알아야 할 한계를 설명합니다.</p>
+
+  <h2>자가진단이 도움이 되는 경우</h2>
+  <p>자가진단 도구는 다음 상황에서 유용하게 쓰일 수 있습니다.</p>
+  <ul>
+    <li><strong>대화의 시작점으로:</strong> 병원에 갔을 때 증상을 설명하기 전에, 어떤 증상을 어떤 순서로 겪었는지 정리하는 데 도움이 됩니다.</li>
+    <li><strong>가벼운 증상에 대한 정보:</strong> 감기, 두통, 소화불량처럼 대부분 특별한 치료 없이 회복되는 흔한 증상에 대한 배경지식을 얻는 데 유용합니다.</li>
+    <li><strong>병원 방문 판단:</strong> "이 증상으로 병원을 가야 하나?"라는 고민에 참고 자료를 제공합니다.</li>
+    <li><strong>전문 용어 이해:</strong> 의사와의 상담에서 나온 질환명, 증상명을 이해하는 데 도움이 됩니다.</li>
+  </ul>
+
+  <h2>자가진단이 절대 아닌 것</h2>
+  <p>자가진단 도구는 <strong>의학적 진단이 아닙니다.</strong> 그 이유를 정확히 이해하는 것이 중요합니다.</p>
+  <ul>
+    <li>같은 증상이라도 사람마다 원인이 다릅니다. 예를 들어 가슴 통증은 근육통일 수도, 소화기 문제일 수도, 심장 문제일 수도 있습니다.</li>
+    <li>진단에는 문진(질문)뿐 아니라 청진, 혈액검사, 영상검사 등 다양한 정보가 필요합니다.</li>
+    <li>자가진단 도구는 사용자가 입력한 증상만을 바탕으로 가능성을 보여줄 뿐, 그 사람의 전체 건강 상태를 알 수 없습니다.</li>
+    <li>일부 질환은 초기에 증상이 거의 없어 자가진단으로는 발견하기 어렵습니다.</li>
+  </ul>
+  <div class="warn"><strong>🏥 원칙:</strong> 자가진단 결과가 "해당 없음"이라고 해서 건강을 보장하지 않으며, "가능성 높음"이라고 해서 확진도 아닙니다. 결과는 언제나 참고용으로만 사용하세요.</div>
+
+  <h2>자가진단 결과를 안전하게 해석하는 방법</h2>
+  <ol>
+    <li><strong>공포에 휩싸이지 마세요.</strong> 가능성 있는 질환 목록에는 흔하고 가벼운 질환부터 드물고 심각한 질환까지 포함될 수 있습니다. 목록에 있다고 해서 그 질환일 확률이 높다는 뜻은 아닙니다.</li>
+    <li><strong>여러 정보를 결합하세요.</strong> 증상의 시작 시점, 지속 기간, 악화·호전 요인을 함께 기록하세요.</li>
+    <li><strong>응급 신호는 최우선.</strong> 심한 가슴 통증, 호흡곤란, 편측 마비, 언어장애, 의식 저하, 심한 출혈이 있으면 검색이나 자가진단 대신 즉시 119에 연락하세요.</li>
+    <li><strong>증상이 지속되면 병원으로.</strong> 1주일 이상 지속되거나 점점 악화되는 증상은 의료기관에서 평가받으세요.</li>
+    <li><strong>기존 질환이 있으면 더 조심.</strong> 당뇨, 고혈압, 심장병 등 기저질환이 있다면 증상 변화를 자가진단으로 판단하지 말고 의료진과 상담하세요.</li>
+  </ol>
+
+  <h2>병원 방문이 필요하다고 보는 신호</h2>
+  <p>아래 신호가 있으면 자가진단 대신 의료기관(또는 응급실)을 방문하세요.</p>
+  <ul>
+    <li>39도 이상의 고열, 또는 3일 이상 지속되는 발열</li>
+    <li>호흡곤란, 가슴 통증, 가래에 피가 섞임</li>
+    <li>원인 없는 급격한 체중 감소</li>
+    <li>혈변, 흑변, 반복되는 구토·설사로 인한 탈수</li>
+    <li>급격한 시력 저하, 심한 두통, 마비·저림, 발작</li>
+    <li>만져지는 덩어리, 비정상적 출혈</li>
+  </ul>
+
+  <div class="alert"><strong>🚨 응급 상황이면 즉시 119:</strong> 심한 가슴 통증(5분 이상), 갑작스러운 호흡곤란, 한쪽 팔·다리 마비, 말이 어눌해짐, 의식 저하, 심한 출혈, 자살 충동. 응급의료 119 · 자살예방 1393 · 정신건강 1577-0199.</div>
+
+  <h2>결론</h2>
+  <p>자가진단 도구는 건강 정보를 얻고, 증상을 정리하고, 병원 방문 여부를 고민하는 데 유용한 교육 도구입니다. 그러나 <strong>의학적 진단을 대체할 수 없습니다.</strong> 자가진단은 "확인하는 것"이 아니라 "이해를 돕는 것"임을 기억하고, 건강이 걱정될 때는 주저하지 말고 의료 전문가와 상담하세요.</p>
+
+  <a class="cta" href="https://symptomcheck.pages.dev/">증상 자가진단 시작하기</a>
+  <p><a href="https://symptomcheck.pages.dev/health/">건강백과에서 질환 정보 보기</a> · <a href="https://symptomcheck.pages.dev/disclaimer.html">의료 면책 보기</a></p>
+</article>
+</main>
+<footer class="site">
+  <div class="copyright">© 2026 HealSense. 본 사이트의 모든 정보는 교육·참고용이며 의학적 진단을 대체하지 않습니다. 응급 상황 시 119로 연락하세요.</div>
+</footer>
+</body>
+</html>
