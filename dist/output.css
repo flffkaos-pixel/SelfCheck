@@ -497,6 +497,9 @@
   .gap-1 {
     gap: var(--spacing);
   }
+  .gap-1\.5 {
+    gap: calc(var(--spacing) * 1.5);
+  }
   .gap-2 {
     gap: calc(var(--spacing) * 2);
   }
@@ -596,6 +599,12 @@
     --tw-border-style: none;
     border-style: none;
   }
+  .bg-\[\#03C75A\] {
+    background-color: #03C75A;
+  }
+  .bg-\[\#FF6B00\] {
+    background-color: #FF6B00;
+  }
   .bg-black\/50 {
     background-color: color-mix(in srgb, #000 50%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -672,6 +681,9 @@
   .py-16 {
     padding-block: calc(var(--spacing) * 16);
   }
+  .pt-4 {
+    padding-top: calc(var(--spacing) * 4);
+  }
   .margin-desktop {
     padding-left: 2rem;
     padding-right: 2rem;
@@ -736,6 +748,9 @@
   }
   .text-\[20px\] {
     font-size: 20px;
+  }
+  .text-\[22px\] {
+    font-size: 22px;
   }
   .text-\[28px\] {
     font-size: 28px;
@@ -885,6 +900,12 @@
     .group-hover\:opacity-10:is(:where(.group):hover *) {
       opacity: 10%;
     }
+    .hover\:bg-\[\#02b04f\]:hover {
+      background-color: #02b04f;
+    }
+    .hover\:bg-\[\#e66000\]:hover {
+      background-color: #e66000;
+    }
     .hover\:underline:hover {
       text-decoration-line: underline;
     }
@@ -950,6 +971,9 @@
   @media (width >= 40rem) {
     .sm\:inline {
       display: inline;
+    }
+    .sm\:grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .sm\:grid-cols-3 {
       grid-template-columns: repeat(3, minmax(0, 1fr));
