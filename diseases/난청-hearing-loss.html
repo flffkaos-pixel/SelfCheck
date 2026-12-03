@@ -19,10 +19,110 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/dist/output.css"/>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "status-info": "#0057B8",
+          "surface-container-high": "#e8e6ff",
+          "surface-tint": "#0d5bbc",
+          "inverse-on-surface": "#f2efff",
+          "on-secondary": "#ffffff",
+          "on-secondary-container": "#2e4e84",
+          "on-tertiary-container": "#c9cfff",
+          "surface-dim": "#d8d6ff",
+          "on-primary-container": "#bfd2ff",
+          "tertiary": "#002cc0",
+          "on-background": "#17173d",
+          "surface-variant": "#e1dfff",
+          "secondary-fixed": "#d7e2ff",
+          "inverse-surface": "#2c2c53",
+          "outline": "#727784",
+          "secondary": "#3f5e95",
+          "primary-fixed-dim": "#adc7ff",
+          "status-success": "#1B5E20",
+          "on-error-container": "#93000a",
+          "on-surface-variant": "#424752",
+          "on-tertiary": "#ffffff",
+          "secondary-container": "#a2c1fe",
+          "surface-container": "#efecff",
+          "on-primary-fixed": "#001a41",
+          "primary": "#00408b",
+          "tertiary-fixed": "#dee0ff",
+          "status-error": "#C62828",
+          "inverse-primary": "#adc7ff",
+          "surface-container-low": "#f5f2ff",
+          "on-secondary-fixed": "#001b3f",
+          "on-primary-fixed-variant": "#004493",
+          "on-primary": "#ffffff",
+          "background": "#fcf8ff",
+          "on-secondary-fixed-variant": "#25467b",
+          "tertiary-container": "#1942ee",
+          "on-surface": "#17173d",
+          "error-container": "#ffdad6",
+          "secondary-fixed-dim": "#abc7ff",
+          "tertiary-fixed-dim": "#bac3ff",
+          "primary-fixed": "#d8e2ff",
+          "on-tertiary-fixed-variant": "#002fc9",
+          "error": "#ba1a1a",
+          "surface-bright": "#fcf8ff",
+          "on-error": "#ffffff",
+          "on-tertiary-fixed": "#00105b",
+          "surface-container-lowest": "#ffffff",
+          "primary-container": "#0057b8",
+          "outline-variant": "#c2c6d4",
+          "surface": "#fcf8ff",
+          "surface-container-highest": "#e1dfff"
+        },
+        borderRadius: { DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px" },
+        spacing: {
+          "margin-mobile": "20px",
+          "margin-desktop": "48px",
+          "gutter-desktop": "24px",
+          "unit": "8px",
+          "container-max": "1200px",
+          "gutter-mobile": "16px"
+        },
+        fontFamily: {
+          "label-sm": ["Manrope"],
+          "body-lg": ["Manrope"],
+          "headline-lg": ["Manrope"],
+          "headline-md": ["Manrope"],
+          "headline-lg-mobile": ["Manrope"],
+          "body-md": ["Manrope"],
+          "display-lg": ["Manrope"],
+          "label-md": ["Manrope"]
+        },
+        fontSize: {
+          "label-sm": ["12px", { lineHeight: "16px", fontWeight: "500" }],
+          "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+          "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "700" }],
+          "headline-md": ["24px", { lineHeight: "32px", fontWeight: "600" }],
+          "headline-lg-mobile": ["28px", { lineHeight: "36px", fontWeight: "700" }],
+          "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+          "display-lg": ["48px", { lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700" }],
+          "label-md": ["14px", { lineHeight: "20px", letterSpacing: "0.01em", fontWeight: "600" }]
+        }
+      },
+    },
+  }
+</script>
+<style>
+  body { font-family: 'Manrope', sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    display: inline-block;
+    vertical-align: middle;
+  }
+</style>
+
 
 <style>
-  body { margin: 0; background: #f7f8fc; color: #17173d; }
+  body { margin: 0; background: #fcf8ff; color: #17173d; }
   .container { width: min(1120px, calc(100% - 32px)); margin-inline: auto; }
   main.container { padding-block: 24px 48px; }
   .container h1 { margin: 0 0 8px; color: #00408b; font-size: 2rem; line-height: 1.25; }
@@ -74,9 +174,9 @@
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"MedicalCondition","name":"난청(Hearing Loss)","description":"선천성 또는 후천성 청력 저하. 전음성(외이·중이), 감각신경성(달팽이관·청신경), 혼합성. 소음·노화·약물·유전·감염 등 원인 다양. 조기 발견·재활 중요.","possibleTreatment":{"@type":"MedicalTherapy","name":"이비인후과. 청력검사(순음·어음). 원인치료(중이염·이경화증). 보청기. 인공와우(중증). 소음노출 회피. 이독성약물 주의. 수화·구화 재활."},"riskFactor":{"@type":"MedicalRiskFactor","name":"감기 후 이차 감염, 알레르기, 흡연·간접흡연, 소음 노출, 노령, 역류, 해부학적 구조 이상"}},{"@type":"Article","headline":"난청(Hearing Loss) - 건강백과","description":"난청(Hearing Loss)의 주요 증상, 위험 요인, 예방과 치료 방법을 정리한 건강백과 정보입니다. 선천성 또는 후천성 청력 저하. 전음성(외이·중이), 감각신경성(달팽이관·청신경), 혼합성. 소음·노화·약물·유전·감염 등 원인 다양. 조기 발견·재활 중요.","author":{"@type":"Organization","name":"HealSense","url":"https://symptomcheck.pages.dev/about"},"publisher":{"@type":"Organization","name":"HealSense","url":"https://symptomcheck.pages.dev"},"datePublished":"2026-08-19","dateModified":"2026-08-19","mainEntityOfPage":"https://symptomcheck.pages.dev/diseases/난청-hearing-loss"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://symptomcheck.pages.dev/"},{"@type":"ListItem","position":2,"name":"건강백과","item":"https://symptomcheck.pages.dev/health/"},{"@type":"ListItem","position":3,"name":"이비인후과 질환","item":"https://symptomcheck.pages.dev/health/ent"},{"@type":"ListItem","position":4,"name":"난청(Hearing Loss)"}]}]}</script>
 </head>
-<body>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col">
 <header class="w-full top-0 sticky z-50 bg-surface border-b border-outline-variant" role="banner">
-<div class="flex justify-between items-center max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop px-12 h-20">
+<div class="flex justify-between items-center max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop h-20">
 <div class="flex items-center gap-8">
 <span class="text-headline-md font-headline-md text-primary cursor-pointer" onclick="window.location.href='https://symptomcheck.pages.dev/'">HealSense</span>
 <nav class="hidden md:flex gap-6">

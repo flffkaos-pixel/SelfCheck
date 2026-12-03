@@ -103,58 +103,111 @@ function symptomNames(symptoms) {
 
 // Tailwind config (index.html과 동일)
 const TAILWIND_CONFIG = `
+<script src="https://cdn.tailwindcss.com"></script>
 <script>
   tailwind.config = {
     darkMode: "class",
     theme: {
       extend: {
         colors: {
-          "primary": "#00408b",
-          "surface": "#fcf8ff",
-          "surface-container": "#efecff",
-          "surface-container-low": "#f5f2ff",
+          "status-info": "#0057B8",
           "surface-container-high": "#e8e6ff",
-          "surface-container-highest": "#d8d6ff",
+          "surface-tint": "#0d5bbc",
+          "inverse-on-surface": "#f2efff",
+          "on-secondary": "#ffffff",
+          "on-secondary-container": "#2e4e84",
+          "on-tertiary-container": "#c9cfff",
           "surface-dim": "#d8d6ff",
-          "surface-tint": "#00408b",
-          "surface-variant": "#e1dfff",
-          "surface-container-lowest": "#fff",
-          "on-surface": "#17173d",
-          "on-surface-variant": "#424752",
-          "on-primary": "#ffffff",
           "on-primary-container": "#bfd2ff",
-          "on-primary-fixed": "#001a41",
-          "on-primary-fixed-variant": "#004493",
-          "primary-container": "#adc7ff",
-          "primary-fixed": "#dee0ff",
-          "primary-fixed-dim": "#adc7ff",
-          "primary": "#00408b",
-          "primary-fixed": "#dee0ff",
+          "tertiary": "#002cc0",
+          "on-background": "#17173d",
+          "surface-variant": "#e1dfff",
+          "secondary-fixed": "#d7e2ff",
+          "inverse-surface": "#2c2c53",
           "outline": "#727784",
-          "outline-variant": "#c2c7d1",
-          "text-primary": "#00408b",
-          "text-on-surface": "#17173d",
-          "text-on-surface-variant": "#424752",
-          "text-on-primary": "#ffffff",
-          "text-primary-fixed": "#001a41",
-          "text-on-primary-fixed": "#ffffff",
+          "secondary": "#3f5e95",
+          "primary-fixed-dim": "#adc7ff",
+          "status-success": "#1B5E20",
+          "on-error-container": "#93000a",
+          "on-surface-variant": "#424752",
+          "on-tertiary": "#ffffff",
+          "secondary-container": "#a2c1fe",
+          "surface-container": "#efecff",
+          "on-primary-fixed": "#001a41",
+          "primary": "#00408b",
+          "tertiary-fixed": "#dee0ff",
+          "status-error": "#C62828",
+          "inverse-primary": "#adc7ff",
+          "surface-container-low": "#f5f2ff",
+          "on-secondary-fixed": "#001b3f",
+          "on-primary-fixed-variant": "#004493",
+          "on-primary": "#ffffff",
+          "background": "#fcf8ff",
+          "on-secondary-fixed-variant": "#25467b",
+          "tertiary-container": "#1942ee",
+          "on-surface": "#17173d",
+          "error-container": "#ffdad6",
+          "secondary-fixed-dim": "#abc7ff",
+          "tertiary-fixed-dim": "#bac3ff",
+          "primary-fixed": "#d8e2ff",
+          "on-tertiary-fixed-variant": "#002fc9",
+          "error": "#ba1a1a",
+          "surface-bright": "#fcf8ff",
+          "on-error": "#ffffff",
+          "on-tertiary-fixed": "#00105b",
+          "surface-container-lowest": "#ffffff",
+          "primary-container": "#0057b8",
+          "outline-variant": "#c2c6d4",
+          "surface": "#fcf8ff",
+          "surface-container-highest": "#e1dfff"
+        },
+        borderRadius: { DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px" },
+        spacing: {
+          "margin-mobile": "20px",
+          "margin-desktop": "48px",
+          "gutter-desktop": "24px",
+          "unit": "8px",
+          "container-max": "1200px",
+          "gutter-mobile": "16px"
         },
         fontFamily: {
-          sans: ['Manrope', 'sans-serif'],
-          'material-symbols': ['Material Symbols Outlined', 'sans-serif']
+          "label-sm": ["Manrope"],
+          "body-lg": ["Manrope"],
+          "headline-lg": ["Manrope"],
+          "headline-md": ["Manrope"],
+          "headline-lg-mobile": ["Manrope"],
+          "body-md": ["Manrope"],
+          "display-lg": ["Manrope"],
+          "label-md": ["Manrope"]
+        },
+        fontSize: {
+          "label-sm": ["12px", { lineHeight: "16px", fontWeight: "500" }],
+          "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+          "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "700" }],
+          "headline-md": ["24px", { lineHeight: "32px", fontWeight: "600" }],
+          "headline-lg-mobile": ["28px", { lineHeight: "36px", fontWeight: "700" }],
+          "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+          "display-lg": ["48px", { lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700" }],
+          "label-md": ["14px", { lineHeight: "20px", letterSpacing: "0.01em", fontWeight: "600" }]
         }
-      }
-    }
+      },
+    },
   }
 </script>
+<style>
+  body { font-family: 'Manrope', sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    display: inline-block;
+    vertical-align: middle;
+  }
+</style>
 `;
-
-const CSS_PATH = '/dist/output.css';
 
 // 생성 페이지의 공통 레거시 클래스 (Tailwind에 없는 card/tile/cta/footer 스타일)
 const GENERATED_STYLE = `
 <style>
-  body { margin: 0; background: #f7f8fc; color: #17173d; }
+  body { margin: 0; background: #fcf8ff; color: #17173d; }
   .container { width: min(1120px, calc(100% - 32px)); margin-inline: auto; }
   main.container { padding-block: 24px 48px; }
   .container h1 { margin: 0 0 8px; color: #00408b; font-size: 2rem; line-height: 1.25; }
@@ -205,7 +258,7 @@ const GENERATED_STYLE = `
   }
 </style>`;
 
-// head()에 빌드된 CSS 파일 사용
+// head()에 메인과 동일한 Tailwind CDN 및 색상 테마 사용
 function head(title, desc, canonical, schema) {
   const json = schema ? `<script type="application/ld+json">${JSON.stringify(schema)}</script>` : '';
   return `<!DOCTYPE html>
@@ -229,11 +282,11 @@ function head(title, desc, canonical, schema) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="${CSS_PATH}"/>
+${TAILWIND_CONFIG}
 ${GENERATED_STYLE}
 ${json}
 </head>
-<body>`;
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col">`;
 }
 
 // scripts/generate-site.js (headerNav 함수만 교체용)
@@ -250,7 +303,7 @@ function headerNav(activePage = 'home') {
   // 차이점만: logo onclick(App.goToStep→window.location.href), health href 상대경로(/health/),
   // lang onclick(App.toggleLang→window.location.href), activePage 분기
   return `<header class="w-full top-0 sticky z-50 bg-surface border-b border-outline-variant" role="banner">
-<div class="flex justify-between items-center max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop px-12 h-20">
+<div class="flex justify-between items-center max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop h-20">
 <div class="flex items-center gap-8">
 <span class="text-headline-md font-headline-md text-primary cursor-pointer" onclick="window.location.href='${SITE}/'">${BRAND}</span>
 <nav class="hidden md:flex gap-6">
