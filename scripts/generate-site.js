@@ -656,7 +656,7 @@ function healthIndex() {
   const body = `
 ${headerNav('health')}
 <main>
-<section class="bg-surface-container py-12 md:py-20">
+<section class="bg-surface-container pt-0 pb-12 md:pb-20">
   <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
     <div class="mb-12 text-center">
       <span class="text-label-md font-label-md text-primary uppercase tracking-wider">Health Library</span>
