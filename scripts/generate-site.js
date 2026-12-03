@@ -20,7 +20,12 @@ fs.mkdirSync(out('health'), { recursive: true });
 fs.mkdirSync(out('diseases'), { recursive: true });
 
 function esc(s) {
-  return String(s || '').replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"');
+  return String(s || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
 // Cloudflare Pages가 *.html → 확장자 없는 URL로 308 리다이렉트하므로,
@@ -146,6 +151,60 @@ const TAILWIND_CONFIG = `
 
 const CSS_PATH = '/dist/output.css';
 
+// 생성 페이지의 공통 레거시 클래스 (Tailwind에 없는 card/tile/cta/footer 스타일)
+const GENERATED_STYLE = `
+<style>
+  body { margin: 0; background: #f7f8fc; color: #17173d; }
+  .container { width: min(1120px, calc(100% - 32px)); margin-inline: auto; }
+  main.container { padding-block: 24px 48px; }
+  .container h1 { margin: 0 0 8px; color: #00408b; font-size: 2rem; line-height: 1.25; }
+  .container h2 { color: #00408b; font-size: 1.3rem; }
+  .container h3 { line-height: 1.4; }
+  .meta, .cnt, .source { color: #5b6070; font-size: .92rem; }
+  .card {
+    display: block; margin: 24px 0; padding: 24px;
+    background: #fff; border: 1px solid #e2e4ee; border-radius: 16px;
+    box-shadow: 0 2px 8px rgb(23 23 61 / .05);
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+  .tile {
+    display: block; padding: 20px; color: inherit; text-decoration: none;
+    background: #fff; border: 1px solid #e2e4ee; border-radius: 14px;
+    transition: border-color .2s, box-shadow .2s, transform .2s;
+  }
+  .tile:hover { border-color: #00408b; box-shadow: 0 8px 20px rgb(0 64 139 / .1); transform: translateY(-2px); }
+  .tile h3 { margin: 0 0 8px; color: #00408b; font-size: 1.1rem; }
+  .tile p { margin: 6px 0; color: #424752; }
+  .warn, .alert {
+    margin: 24px 0; padding: 20px 24px; border-left: 4px solid #ef6c00;
+    background: #fff7e6; border-radius: 12px; color: #5b3a00;
+  }
+  .alert { border-left-color: #c62828; background: #fff0f0; color: #6f1d1d; }
+  .warn h3, .alert h3 { margin-top: 0; }
+  .cta {
+    display: inline-flex; align-items: center; justify-content: center;
+    margin: 24px 0; padding: 14px 22px; border-radius: 10px;
+    background: #00408b; color: #fff; font-weight: 700; text-decoration: none;
+  }
+  .cta:hover { background: #0d5bbc; }
+  .breadcrumb { margin-bottom: 20px; color: #5b6070; font-size: .9rem; }
+  .breadcrumb a { color: #00408b; text-decoration: none; }
+  .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; color: #fff; font-size: .8rem; }
+  footer.site { margin-top: 48px; padding: 32px 16px; background: #efecff; border-top: 1px solid #c2c7d1; }
+  .footer-grid { width: min(1120px, 100%); margin-inline: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  footer.site h4 { margin: 0 0 12px; color: #00408b; }
+  footer.site ul { margin: 0; padding: 0; list-style: none; }
+  footer.site li { margin: 8px 0; }
+  footer.site a { color: #424752; text-decoration: none; }
+  footer.site a:hover { color: #00408b; text-decoration: underline; }
+  .copyright, .footnote { width: min(1120px, 100%); margin: 24px auto 0; color: #424752; font-size: .88rem; }
+  .footnote { margin-top: 8px; }
+  @media (max-width: 700px) {
+    .footer-grid { grid-template-columns: 1fr; }
+    .card { padding: 18px; }
+  }
+</style>`;
+
 // head()에 빌드된 CSS 파일 사용
 function head(title, desc, canonical, schema) {
   const json = schema ? `<script type="application/ld+json">${JSON.stringify(schema)}</script>` : '';
@@ -166,7 +225,14 @@ function head(title, desc, canonical, schema) {
 <meta property="og:locale" content="ko_KR"/>
 <meta property="og:image" content="${SITE}/og-image.png"/>
 <meta name="twitter:card" content="summary_large_image"/>
-}
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="${CSS_PATH}"/>
+${GENERATED_STYLE}
+${json}
+</head>
 <body>`;
 }
 
@@ -518,26 +584,25 @@ function healthIndex() {
     general: { icon: 'health_and_safety', bg: 'bg-primary/10', color: 'text-primary', name: 'health_and_safety' }
   };
 
-  const catOrder = ['respiratory', 'digestive', 'cardiovascular', 'neurological', 'musculoskeletal', 'skin', 'urinary', 'endocrine', 'ent', 'ophthalmic', 'infectious', 'cancer', 'mental', 'general'];
-
   const cards = catOrder
-    .filter(c => CATEGORY_INFO[c])
-    .map(c => {
-      const info = CATEGORY_INFO[c];
-      const n = (diseasesByCat[c] || []).length;
-      const icon = categoryIcons[c] || categoryIcons.general;
+    .map(categoryName => {
+      const info = CATEGORY_INFO[categoryName];
+      const n = (diseasesByCat[categoryName] || []).length;
+      const icon = categoryIcons[info.id] || categoryIcons.general;
       return `<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant hover:shadow-md transition-shadow">
     <div class="${icon.bg} w-12 h-12 rounded-full flex items-center justify-center mb-4">
       <span class="material-symbols-outlined ${icon.color}">${icon.name}</span>
     </div>
     <h3 class="font-label-md text-label-md text-on-surface mb-2">${esc(info.title)}</h3>
     <p class="text-on-surface-variant text-body-md font-body-md mb-3">${esc(info.subtitle)}</p>
+    <p class="text-on-surface-variant text-label-sm font-label-sm mb-3">${n}개 질환</p>
     <a href="${SITE}/health/${info.id}.html" class="text-primary font-label-sm font-label-sm flex items-center gap-1 hover:underline">상세 보기 <span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
   </div>`;
     }).join('');
 
   const body = `
 ${headerNav('health')}
+<main>
 <section class="bg-surface-container py-12 md:py-20">
   <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
     <div class="mb-12 text-center">
@@ -560,15 +625,15 @@ ${headerNav('health')}
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant">
           <h3 class="font-label-md text-label-md text-on-surface mb-2">1. 증상 확인하기</h3>
-          <p class="text-on-surface-variant text-body-md font-body-md mb-3">메인 페이지에서 증상을 선택해 가능한 질환을 빠르게 확인하세요.
+          <p class="text-on-surface-variant text-body-md font-body-md mb-3">메인 페이지에서 증상을 선택해 가능한 질환을 빠르게 확인하세요.</p>
         </div>
         <div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant">
           <h3 class="font-label-md text-label-md text-on-surface mb-2">2. 질환 상세 정보</h3>
-          <p class="text-on-surface-variant text-body-md font-body-md mb-3">각 질환의 정의, 증상, 원인, 예방, 치료 정보를 확인하세요.
+          <p class="text-on-surface-variant text-body-md font-body-md mb-3">각 질환의 정의, 증상, 원인, 예방, 치료 정보를 확인하세요.</p>
         </div>
         <div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant">
           <h3 class="font-label-md text-label-md text-on-surface mb-2">3. 전문가와 상담</h3>
-          <p class="text-on-surface-variant text-body-md font-body-md mb-3">건강백과는 참고용입니다. 정확한 진단은 의료 전문가에게 받으세요.
+          <p class="text-on-surface-variant text-body-md font-body-md mb-3">건강백과는 참고용입니다. 정확한 진단은 의료 전문가에게 받으세요.</p>
         </div>
       </div>
     </div>
@@ -577,7 +642,7 @@ ${headerNav('health')}
   <section class="alert py-12">
     <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
       <h3 class="font-label-md text-label-md text-on-surface mb-3">🚨 응급 상황이면 즉시 119</h3>
-      <p class="text-body-md font-body-md text-on-surface-variant">심한 가슴 통증, 호흡곤란, 편측 마비, 언어장애, 의식 저하, 심한 출혈, 자살 충동이 있으면 즉시 119(자살예방 1393, 정신건강 1577-0199)에 연락하세요.
+      <p class="text-body-md font-body-md text-on-surface-variant">심한 가슴 통증, 호흡곤란, 편측 마비, 언어장애, 의식 저하, 심한 출혈, 자살 충동이 있으면 즉시 119(자살예방 1393, 정신건강 1577-0199)에 연락하세요.</p>
     </div>
   </section>
 
@@ -588,7 +653,10 @@ ${headerNav('health')}
       <p class="mt-4 text-body-md font-body-md text-on-surface-variant"><a href="${SITE}/about.html">운영자 정보</a> · <a href="${SITE}/disclaimer.html">의료 면책</a> · <a href="${SITE}/privacy.html">개인정보처리방침</a></p>
     </div>
   </section>
-`;
+</main>
+${footerSite()}
+</body>
+</html>`;
 
   const schema = {
     '@context': 'https://schema.org',

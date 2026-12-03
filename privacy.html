@@ -15,7 +15,65 @@
 <meta property="og:locale" content="ko_KR"/>
 <meta property="og:image" content="https://symptomcheck.pages.dev/og-image.png"/>
 <meta name="twitter:card" content="summary_large_image"/>
-}
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/dist/output.css"/>
+
+<style>
+  body { margin: 0; background: #f7f8fc; color: #17173d; }
+  .container { width: min(1120px, calc(100% - 32px)); margin-inline: auto; }
+  main.container { padding-block: 24px 48px; }
+  .container h1 { margin: 0 0 8px; color: #00408b; font-size: 2rem; line-height: 1.25; }
+  .container h2 { color: #00408b; font-size: 1.3rem; }
+  .container h3 { line-height: 1.4; }
+  .meta, .cnt, .source { color: #5b6070; font-size: .92rem; }
+  .card {
+    display: block; margin: 24px 0; padding: 24px;
+    background: #fff; border: 1px solid #e2e4ee; border-radius: 16px;
+    box-shadow: 0 2px 8px rgb(23 23 61 / .05);
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+  .tile {
+    display: block; padding: 20px; color: inherit; text-decoration: none;
+    background: #fff; border: 1px solid #e2e4ee; border-radius: 14px;
+    transition: border-color .2s, box-shadow .2s, transform .2s;
+  }
+  .tile:hover { border-color: #00408b; box-shadow: 0 8px 20px rgb(0 64 139 / .1); transform: translateY(-2px); }
+  .tile h3 { margin: 0 0 8px; color: #00408b; font-size: 1.1rem; }
+  .tile p { margin: 6px 0; color: #424752; }
+  .warn, .alert {
+    margin: 24px 0; padding: 20px 24px; border-left: 4px solid #ef6c00;
+    background: #fff7e6; border-radius: 12px; color: #5b3a00;
+  }
+  .alert { border-left-color: #c62828; background: #fff0f0; color: #6f1d1d; }
+  .warn h3, .alert h3 { margin-top: 0; }
+  .cta {
+    display: inline-flex; align-items: center; justify-content: center;
+    margin: 24px 0; padding: 14px 22px; border-radius: 10px;
+    background: #00408b; color: #fff; font-weight: 700; text-decoration: none;
+  }
+  .cta:hover { background: #0d5bbc; }
+  .breadcrumb { margin-bottom: 20px; color: #5b6070; font-size: .9rem; }
+  .breadcrumb a { color: #00408b; text-decoration: none; }
+  .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; color: #fff; font-size: .8rem; }
+  footer.site { margin-top: 48px; padding: 32px 16px; background: #efecff; border-top: 1px solid #c2c7d1; }
+  .footer-grid { width: min(1120px, 100%); margin-inline: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  footer.site h4 { margin: 0 0 12px; color: #00408b; }
+  footer.site ul { margin: 0; padding: 0; list-style: none; }
+  footer.site li { margin: 8px 0; }
+  footer.site a { color: #424752; text-decoration: none; }
+  footer.site a:hover { color: #00408b; text-decoration: underline; }
+  .copyright, .footnote { width: min(1120px, 100%); margin: 24px auto 0; color: #424752; font-size: .88rem; }
+  .footnote { margin-top: 8px; }
+  @media (max-width: 700px) {
+    .footer-grid { grid-template-columns: 1fr; }
+    .card { padding: 18px; }
+  }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"개인정보처리방침","description":"HealSense 개인정보처리방침. 증상 데이터는 브라우저에서 처리하며, 외부 제휴·광고 서비스의 쿠키와 정보 처리도 안내합니다.","url":"https://symptomcheck.pages.dev/privacy","publisher":{"@type":"Organization","name":"HealSense"},"dateModified":"2026년 12월 2일"}</script>
+</head>
 <body>
 <header class="w-full top-0 sticky z-50 bg-surface border-b border-outline-variant" role="banner">
 <div class="flex justify-between items-center max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop px-12 h-20">
@@ -70,7 +128,7 @@
 <p class="meta">시행일 · 최종 업데이트: 2026년 12월 2일</p>
 
 <h2>1. 수집하는 개인정보 항목</h2>
-<p>HealSense(이하 "서비스")는 회원가입 없이 서비스를 제공합니다. 사용자가 입력하는 증상 정보는 서버로 전송되지 않으며, 모든 처리는 사용자의 브라우저(로컬)에서만 이루어집니다. 따라서 별도의 개인정보를 수집·저장하지 않습니다.</p>
+<p>HealSense(이하 &quot;서비스&quot;)는 회원가입 없이 서비스를 제공합니다. 사용자가 입력하는 증상 정보는 서버로 전송되지 않으며, 모든 처리는 사용자의 브라우저(로컬)에서만 이루어집니다. 따라서 별도의 개인정보를 수집·저장하지 않습니다.</p>
 
 
 <h2>2. 개인정보의 수집 및 이용 목적</h2>
@@ -102,10 +160,7 @@
 
 
 <h2>9. 제휴(광고) 링크 및 외부 구매</h2>
-<p>본 사이트에는 네이버 쇼핑 커넥트 및 쿠팡 파트너스 제휴(광고) 링크가 포함되어 있으며, 링크를 통한 판매 발생 시 운영자는 일정액의 수수료를 제공받을 수 있습니다.</p>
-<p>이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</p>
-<p>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-<p>상품 가격·재고·배송·옵션·결제·교환·반품·환불 등은 외부 판매처의 정보와 정책을 따르므로, 구매 전 해당 판매 페이지에서 확인하시기 바랍니다.</p>
+<p>본 사이트에는 네이버 쇼핑 커넥트 및 쿠팡 파트너스 제휴(광고) 링크가 포함되어 있으며, 링크를 통한 판매 발생 시 운영자는 일정액의 수수료를 제공받을 수 있습니다.</p><p>이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</p><p>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p><p>상품 가격·재고·배송·옵션·결제·교환·반품·환불 등은 외부 판매처의 정보와 정책을 따르므로, 구매 전 해당 판매 페이지에서 확인하시기 바랍니다.</p>
 
 
 </section>

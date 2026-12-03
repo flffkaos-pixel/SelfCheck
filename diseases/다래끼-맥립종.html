@@ -15,7 +15,65 @@
 <meta property="og:locale" content="ko_KR"/>
 <meta property="og:image" content="https://symptomcheck.pages.dev/og-image.png"/>
 <meta name="twitter:card" content="summary_large_image"/>
-}
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/dist/output.css"/>
+
+<style>
+  body { margin: 0; background: #f7f8fc; color: #17173d; }
+  .container { width: min(1120px, calc(100% - 32px)); margin-inline: auto; }
+  main.container { padding-block: 24px 48px; }
+  .container h1 { margin: 0 0 8px; color: #00408b; font-size: 2rem; line-height: 1.25; }
+  .container h2 { color: #00408b; font-size: 1.3rem; }
+  .container h3 { line-height: 1.4; }
+  .meta, .cnt, .source { color: #5b6070; font-size: .92rem; }
+  .card {
+    display: block; margin: 24px 0; padding: 24px;
+    background: #fff; border: 1px solid #e2e4ee; border-radius: 16px;
+    box-shadow: 0 2px 8px rgb(23 23 61 / .05);
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+  .tile {
+    display: block; padding: 20px; color: inherit; text-decoration: none;
+    background: #fff; border: 1px solid #e2e4ee; border-radius: 14px;
+    transition: border-color .2s, box-shadow .2s, transform .2s;
+  }
+  .tile:hover { border-color: #00408b; box-shadow: 0 8px 20px rgb(0 64 139 / .1); transform: translateY(-2px); }
+  .tile h3 { margin: 0 0 8px; color: #00408b; font-size: 1.1rem; }
+  .tile p { margin: 6px 0; color: #424752; }
+  .warn, .alert {
+    margin: 24px 0; padding: 20px 24px; border-left: 4px solid #ef6c00;
+    background: #fff7e6; border-radius: 12px; color: #5b3a00;
+  }
+  .alert { border-left-color: #c62828; background: #fff0f0; color: #6f1d1d; }
+  .warn h3, .alert h3 { margin-top: 0; }
+  .cta {
+    display: inline-flex; align-items: center; justify-content: center;
+    margin: 24px 0; padding: 14px 22px; border-radius: 10px;
+    background: #00408b; color: #fff; font-weight: 700; text-decoration: none;
+  }
+  .cta:hover { background: #0d5bbc; }
+  .breadcrumb { margin-bottom: 20px; color: #5b6070; font-size: .9rem; }
+  .breadcrumb a { color: #00408b; text-decoration: none; }
+  .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; color: #fff; font-size: .8rem; }
+  footer.site { margin-top: 48px; padding: 32px 16px; background: #efecff; border-top: 1px solid #c2c7d1; }
+  .footer-grid { width: min(1120px, 100%); margin-inline: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  footer.site h4 { margin: 0 0 12px; color: #00408b; }
+  footer.site ul { margin: 0; padding: 0; list-style: none; }
+  footer.site li { margin: 8px 0; }
+  footer.site a { color: #424752; text-decoration: none; }
+  footer.site a:hover { color: #00408b; text-decoration: underline; }
+  .copyright, .footnote { width: min(1120px, 100%); margin: 24px auto 0; color: #424752; font-size: .88rem; }
+  .footnote { margin-top: 8px; }
+  @media (max-width: 700px) {
+    .footer-grid { grid-template-columns: 1fr; }
+    .card { padding: 18px; }
+  }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"MedicalCondition","name":"다래끼(맥립종)","description":"눈꺼풀의 세균 감염. 부음, 통증, 고름. 마이봄샘/속눈썹 모낭 염증.","possibleTreatment":{"@type":"MedicalTherapy","name":"온찜질 (1일 4회). 절대 짜지 말 것. 안과 진료. 항생제 안연고."},"riskFactor":{"@type":"MedicalRiskFactor","name":"노령, 가족력, 당뇨병·고혈압, 자외선 노출, 안구 외상, 장시간 디지털 기기 사용, 콘택트렌즈 위생 불량"}},{"@type":"Article","headline":"다래끼(맥립종) - 건강백과","description":"다래끼(맥립종)의 주요 증상, 위험 요인, 예방과 치료 방법을 정리한 건강백과 정보입니다. 눈꺼풀의 세균 감염. 부음, 통증, 고름. 마이봄샘/속눈썹 모낭 염증.","author":{"@type":"Organization","name":"HealSense","url":"https://symptomcheck.pages.dev/about"},"publisher":{"@type":"Organization","name":"HealSense","url":"https://symptomcheck.pages.dev"},"datePublished":"2026-08-19","dateModified":"2026-08-19","mainEntityOfPage":"https://symptomcheck.pages.dev/diseases/다래끼-맥립종"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://symptomcheck.pages.dev/"},{"@type":"ListItem","position":2,"name":"건강백과","item":"https://symptomcheck.pages.dev/health/"},{"@type":"ListItem","position":3,"name":"안과 질환","item":"https://symptomcheck.pages.dev/health/ophthalmic"},{"@type":"ListItem","position":4,"name":"다래끼(맥립종)"}]}]}</script>
+</head>
 <body>
 <header class="w-full top-0 sticky z-50 bg-surface border-b border-outline-variant" role="banner">
 <div class="flex justify-between items-center max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop px-12 h-20">

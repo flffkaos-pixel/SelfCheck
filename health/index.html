@@ -15,7 +15,65 @@
 <meta property="og:locale" content="ko_KR"/>
 <meta property="og:image" content="https://symptomcheck.pages.dev/og-image.png"/>
 <meta name="twitter:card" content="summary_large_image"/>
-}
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/dist/output.css"/>
+
+<style>
+  body { margin: 0; background: #f7f8fc; color: #17173d; }
+  .container { width: min(1120px, calc(100% - 32px)); margin-inline: auto; }
+  main.container { padding-block: 24px 48px; }
+  .container h1 { margin: 0 0 8px; color: #00408b; font-size: 2rem; line-height: 1.25; }
+  .container h2 { color: #00408b; font-size: 1.3rem; }
+  .container h3 { line-height: 1.4; }
+  .meta, .cnt, .source { color: #5b6070; font-size: .92rem; }
+  .card {
+    display: block; margin: 24px 0; padding: 24px;
+    background: #fff; border: 1px solid #e2e4ee; border-radius: 16px;
+    box-shadow: 0 2px 8px rgb(23 23 61 / .05);
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+  .tile {
+    display: block; padding: 20px; color: inherit; text-decoration: none;
+    background: #fff; border: 1px solid #e2e4ee; border-radius: 14px;
+    transition: border-color .2s, box-shadow .2s, transform .2s;
+  }
+  .tile:hover { border-color: #00408b; box-shadow: 0 8px 20px rgb(0 64 139 / .1); transform: translateY(-2px); }
+  .tile h3 { margin: 0 0 8px; color: #00408b; font-size: 1.1rem; }
+  .tile p { margin: 6px 0; color: #424752; }
+  .warn, .alert {
+    margin: 24px 0; padding: 20px 24px; border-left: 4px solid #ef6c00;
+    background: #fff7e6; border-radius: 12px; color: #5b3a00;
+  }
+  .alert { border-left-color: #c62828; background: #fff0f0; color: #6f1d1d; }
+  .warn h3, .alert h3 { margin-top: 0; }
+  .cta {
+    display: inline-flex; align-items: center; justify-content: center;
+    margin: 24px 0; padding: 14px 22px; border-radius: 10px;
+    background: #00408b; color: #fff; font-weight: 700; text-decoration: none;
+  }
+  .cta:hover { background: #0d5bbc; }
+  .breadcrumb { margin-bottom: 20px; color: #5b6070; font-size: .9rem; }
+  .breadcrumb a { color: #00408b; text-decoration: none; }
+  .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; color: #fff; font-size: .8rem; }
+  footer.site { margin-top: 48px; padding: 32px 16px; background: #efecff; border-top: 1px solid #c2c7d1; }
+  .footer-grid { width: min(1120px, 100%); margin-inline: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  footer.site h4 { margin: 0 0 12px; color: #00408b; }
+  footer.site ul { margin: 0; padding: 0; list-style: none; }
+  footer.site li { margin: 8px 0; }
+  footer.site a { color: #424752; text-decoration: none; }
+  footer.site a:hover { color: #00408b; text-decoration: underline; }
+  .copyright, .footnote { width: min(1120px, 100%); margin: 24px auto 0; color: #424752; font-size: .88rem; }
+  .footnote { margin-top: 8px; }
+  @media (max-width: 700px) {
+    .footer-grid { grid-template-columns: 1fr; }
+    .card { padding: 18px; }
+  }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"HealSense 건강백과","description":"HealSense 건강백과 - 231여 가지 질환의 증상, 원인, 위험 요인, 예방과 치료 정보를 카테고리별로 제공합니다.","url":"https://symptomcheck.pages.dev/health/","publisher":{"@type":"Organization","name":"HealSense"},"dateModified":"2026-08-19"}</script>
+</head>
 <body>
 <header class="w-full top-0 sticky z-50 bg-surface border-b border-outline-variant" role="banner">
 <div class="flex justify-between items-center max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop px-12 h-20">
@@ -64,6 +122,7 @@
   }
 })();
 </script>
+<main>
 <section class="bg-surface-container py-12 md:py-20">
   <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
     <div class="mb-12 text-center">
@@ -72,7 +131,119 @@
       <p class="text-body-md font-body-md text-on-surface-variant mt-3 max-w-2xl mx-auto">HealSense 건강백과는 각 질환의 정의, 주요 증상, 위험 요인, 예방과 치료 방법을 카테고리별로 정리한 교육·참고 자료입니다. 원하는 계통을 선택해 질환 정보를 확인하세요.</p>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      
+      <div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant hover:shadow-md transition-shadow">
+    <div class="bg-status-success/10 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+      <span class="material-symbols-outlined text-status-success">air</span>
+    </div>
+    <h3 class="font-label-md text-label-md text-on-surface mb-2">호흡기 질환</h3>
+    <p class="text-on-surface-variant text-body-md font-body-md mb-3">감기, 독감, 폐렴, 천식, COPD, 폐암 등</p>
+    <p class="text-on-surface-variant text-label-sm font-label-sm mb-3">22개 질환</p>
+    <a href="https://symptomcheck.pages.dev/health/respiratory" class="text-primary font-label-sm font-label-sm flex items-center gap-1 hover:underline">상세 보기 <span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
+  </div><div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant hover:shadow-md transition-shadow">
+    <div class="bg-primary/10 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+      <span class="material-symbols-outlined text-primary">restaurant</span>
+    </div>
+    <h3 class="font-label-md text-label-md text-on-surface mb-2">소화기 질환</h3>
+    <p class="text-on-surface-variant text-body-md font-body-md mb-3">위장염, 위궤양, 위암, 대장암, 간염, 간암, 췌장암 등</p>
+    <p class="text-on-surface-variant text-label-sm font-label-sm mb-3">25개 질환</p>
+    <a href="https://symptomcheck.pages.dev/health/digestive" class="text-primary font-label-sm font-label-sm flex items-center gap-1 hover:underline">상세 보기 <span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
+  </div><div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant hover:shadow-md transition-shadow">
+    <div class="bg-status-error/10 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+      <span class="material-symbols-outlined text-status-error">favorite</span>
+    </div>
+    <h3 class="font-label-md text-label-md text-on-surface mb-2">심혈관 질환</h3>
+    <p class="text-on-surface-variant text-body-md font-body-md mb-3">고혈압, 협심증, 심근경색, 부정맥, 심부전, 뇌졸중 등</p>
+    <p class="text-on-surface-variant text-label-sm font-label-sm mb-3">17개 질환</p>
+    <a href="https://symptomcheck.pages.dev/health/cardiovascular" class="text-primary font-label-sm font-label-sm flex items-center gap-1 hover:underline">상세 보기 <span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
+  </div><div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant hover:shadow-md transition-shadow">
+    <div class="bg-tertiary/10 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+      <span class="material-symbols-outlined text-tertiary">psychology</span>
+    </div>
+    <h3 class="font-label-md text-label-md text-on-surface mb-2">신경계 질환</h3>
+    <p class="text-on-surface-variant text-body-md font-body-md mb-3">두통, 편두통, 치매, 파킨슨병, 뇌종양, 수막염 등</p>
+    <p class="text-on-surface-variant text-label-sm font-label-sm mb-3">20개 질환</p>
+    <a href="https://symptomcheck.pages.dev/health/neurological" class="text-primary font-label-sm font-label-sm flex items-center gap-1 hover:underline">상세 보기 <span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
+  </div><div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant hover:shadow-md transition-shadow">
+    <div class="bg-primary/10 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+      <span class="material-symbols-outlined text-primary">accessibility_new</span>
+    </div>
+    <h3 class="font-label-md text-label-md text-on-surface mb-2">근골격계 질환</h3>
+    <p class="text-on-surface-variant text-body-md font-body-md mb-3">요통, 디스크, 골관절염, 류마티스관절염, 골다공증 등</p>
+    <p class="text-on-surface-variant text-label-sm font-label-sm mb-3">25개 질환</p>
+    <a href="https://symptomcheck.pages.dev/health/musculoskeletal" class="text-primary font-label-sm font-label-sm flex items-center gap-1 hover:underline">상세 보기 <span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
+  </div><div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant hover:shadow-md transition-shadow">
+    <div class="bg-tertiary/10 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+      <span class="material-symbols-outlined text-tertiary">spa</span>
+    </div>
+    <h3 class="font-label-md text-label-md text-on-surface mb-2">피부 질환</h3>
+    <p class="text-on-surface-variant text-body-md font-body-md mb-3">아토피, 여드름, 건선, 무좀, 피부암, 대상포진 등</p>
+    <p class="text-on-surface-variant text-label-sm font-label-sm mb-3">18개 질환</p>
+    <a href="https://symptomcheck.pages.dev/health/skin" class="text-primary font-label-sm font-label-sm flex items-center gap-1 hover:underline">상세 보기 <span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
+  </div><div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant hover:shadow-md transition-shadow">
+    <div class="bg-status-info/10 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+      <span class="material-symbols-outlined text-status-info">water_drop</span>
+    </div>
+    <h3 class="font-label-md text-label-md text-on-surface mb-2">비뇨·생식기 질환</h3>
+    <p class="text-on-surface-variant text-body-md font-body-md mb-3">요로감염, 신장결석, 전립선질환, 자궁근종, 자궁내막증 등</p>
+    <p class="text-on-surface-variant text-label-sm font-label-sm mb-3">20개 질환</p>
+    <a href="https://symptomcheck.pages.dev/health/urinary" class="text-primary font-label-sm font-label-sm flex items-center gap-1 hover:underline">상세 보기 <span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
+  </div><div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant hover:shadow-md transition-shadow">
+    <div class="bg-primary/10 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+      <span class="material-symbols-outlined text-primary">biotech</span>
+    </div>
+    <h3 class="font-label-md text-label-md text-on-surface mb-2">내분비·대사 질환</h3>
+    <p class="text-on-surface-variant text-body-md font-body-md mb-3">당뇨병, 갑상선 질환, 대사증후군 등</p>
+    <p class="text-on-surface-variant text-label-sm font-label-sm mb-3">18개 질환</p>
+    <a href="https://symptomcheck.pages.dev/health/endocrine" class="text-primary font-label-sm font-label-sm flex items-center gap-1 hover:underline">상세 보기 <span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
+  </div><div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant hover:shadow-md transition-shadow">
+    <div class="bg-status-info/10 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+      <span class="material-symbols-outlined text-status-info">hearing</span>
+    </div>
+    <h3 class="font-label-md text-label-md text-on-surface mb-2">이비인후과 질환</h3>
+    <p class="text-on-surface-variant text-body-md font-body-md mb-3">중이염, 부비동염, 난청, 이명, 비염 등</p>
+    <p class="text-on-surface-variant text-label-sm font-label-sm mb-3">6개 질환</p>
+    <a href="https://symptomcheck.pages.dev/health/ent" class="text-primary font-label-sm font-label-sm flex items-center gap-1 hover:underline">상세 보기 <span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
+  </div><div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant hover:shadow-md transition-shadow">
+    <div class="bg-status-info/10 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+      <span class="material-symbols-outlined text-status-info">visibility</span>
+    </div>
+    <h3 class="font-label-md text-label-md text-on-surface mb-2">안과 질환</h3>
+    <p class="text-on-surface-variant text-body-md font-body-md mb-3">녹내장, 백내장, 망막질환, 결막염, 안구건조증 등</p>
+    <p class="text-on-surface-variant text-label-sm font-label-sm mb-3">10개 질환</p>
+    <a href="https://symptomcheck.pages.dev/health/ophthalmic" class="text-primary font-label-sm font-label-sm flex items-center gap-1 hover:underline">상세 보기 <span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
+  </div><div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant hover:shadow-md transition-shadow">
+    <div class="bg-status-error/10 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+      <span class="material-symbols-outlined text-status-error">bug_report</span>
+    </div>
+    <h3 class="font-label-md text-label-md text-on-surface mb-2">감염성 질환</h3>
+    <p class="text-on-surface-variant text-body-md font-body-md mb-3">결핵, HIV/AIDS, 패혈증, 수두, 파상풍 등</p>
+    <p class="text-on-surface-variant text-label-sm font-label-sm mb-3">9개 질환</p>
+    <a href="https://symptomcheck.pages.dev/health/infectious" class="text-primary font-label-sm font-label-sm flex items-center gap-1 hover:underline">상세 보기 <span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
+  </div><div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant hover:shadow-md transition-shadow">
+    <div class="bg-status-error/10 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+      <span class="material-symbols-outlined text-status-error">science</span>
+    </div>
+    <h3 class="font-label-md text-label-md text-on-surface mb-2">종양·암</h3>
+    <p class="text-on-surface-variant text-body-md font-body-md mb-3">위암, 폐암, 대장암, 간암, 유방암, 자궁경부암, 전립선암 등</p>
+    <p class="text-on-surface-variant text-label-sm font-label-sm mb-3">21개 질환</p>
+    <a href="https://symptomcheck.pages.dev/health/cancer" class="text-primary font-label-sm font-label-sm flex items-center gap-1 hover:underline">상세 보기 <span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
+  </div><div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant hover:shadow-md transition-shadow">
+    <div class="bg-tertiary/10 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+      <span class="material-symbols-outlined text-tertiary">sentiment_very_satisfied</span>
+    </div>
+    <h3 class="font-label-md text-label-md text-on-surface mb-2">정신건강 질환</h3>
+    <p class="text-on-surface-variant text-body-md font-body-md mb-3">우울증, 불안장애, 불면증, 공황장애, PTSD 등</p>
+    <p class="text-on-surface-variant text-label-sm font-label-sm mb-3">12개 질환</p>
+    <a href="https://symptomcheck.pages.dev/health/mental" class="text-primary font-label-sm font-label-sm flex items-center gap-1 hover:underline">상세 보기 <span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
+  </div><div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant hover:shadow-md transition-shadow">
+    <div class="bg-primary/10 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+      <span class="material-symbols-outlined text-primary">health_and_safety</span>
+    </div>
+    <h3 class="font-label-md text-label-md text-on-surface mb-2">전신 질환</h3>
+    <p class="text-on-surface-variant text-body-md font-body-md mb-3">빈혈, 만성피로, 탈수, 자가면역질환 등</p>
+    <p class="text-on-surface-variant text-label-sm font-label-sm mb-3">8개 질환</p>
+    <a href="https://symptomcheck.pages.dev/health/general" class="text-primary font-label-sm font-label-sm flex items-center gap-1 hover:underline">상세 보기 <span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
+  </div>
     </div>
   </section>
 
@@ -86,15 +257,15 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant">
           <h3 class="font-label-md text-label-md text-on-surface mb-2">1. 증상 확인하기</h3>
-          <p class="text-on-surface-variant text-body-md font-body-md mb-3">메인 페이지에서 증상을 선택해 가능한 질환을 빠르게 확인하세요.
+          <p class="text-on-surface-variant text-body-md font-body-md mb-3">메인 페이지에서 증상을 선택해 가능한 질환을 빠르게 확인하세요.</p>
         </div>
         <div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant">
           <h3 class="font-label-md text-label-md text-on-surface mb-2">2. 질환 상세 정보</h3>
-          <p class="text-on-surface-variant text-body-md font-body-md mb-3">각 질환의 정의, 증상, 원인, 예방, 치료 정보를 확인하세요.
+          <p class="text-on-surface-variant text-body-md font-body-md mb-3">각 질환의 정의, 증상, 원인, 예방, 치료 정보를 확인하세요.</p>
         </div>
         <div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant">
           <h3 class="font-label-md text-label-md text-on-surface mb-2">3. 전문가와 상담</h3>
-          <p class="text-on-surface-variant text-body-md font-body-md mb-3">건강백과는 참고용입니다. 정확한 진단은 의료 전문가에게 받으세요.
+          <p class="text-on-surface-variant text-body-md font-body-md mb-3">건강백과는 참고용입니다. 정확한 진단은 의료 전문가에게 받으세요.</p>
         </div>
       </div>
     </div>
@@ -103,7 +274,7 @@
   <section class="alert py-12">
     <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
       <h3 class="font-label-md text-label-md text-on-surface mb-3">🚨 응급 상황이면 즉시 119</h3>
-      <p class="text-body-md font-body-md text-on-surface-variant">심한 가슴 통증, 호흡곤란, 편측 마비, 언어장애, 의식 저하, 심한 출혈, 자살 충동이 있으면 즉시 119(자살예방 1393, 정신건강 1577-0199)에 연락하세요.
+      <p class="text-body-md font-body-md text-on-surface-variant">심한 가슴 통증, 호흡곤란, 편측 마비, 언어장애, 의식 저하, 심한 출혈, 자살 충동이 있으면 즉시 119(자살예방 1393, 정신건강 1577-0199)에 연락하세요.</p>
     </div>
   </section>
 
@@ -114,4 +285,36 @@
       <p class="mt-4 text-body-md font-body-md text-on-surface-variant"><a href="https://symptomcheck.pages.dev/about">운영자 정보</a> · <a href="https://symptomcheck.pages.dev/disclaimer">의료 면책</a> · <a href="https://symptomcheck.pages.dev/privacy">개인정보처리방침</a></p>
     </div>
   </section>
-</head>
+</main>
+<footer class="site">
+  <div class="footer-grid">
+    <div>
+      <h4>HealSense</h4>
+      <ul>
+        <li><a href="https://symptomcheck.pages.dev/">증상 자가진단</a></li>
+        <li><a href="https://symptomcheck.pages.dev/health/">건강백과</a></li>
+        <li><a href="https://symptomcheck.pages.dev/about">서비스 소개</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>법적 고지</h4>
+      <ul>
+        <li><a href="https://symptomcheck.pages.dev/privacy">개인정보처리방침</a></li>
+        <li><a href="https://symptomcheck.pages.dev/terms">이용약관</a></li>
+        <li><a href="https://symptomcheck.pages.dev/disclaimer">의료 면책</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>응급 연락처</h4>
+      <ul>
+        <li><a href="tel:119">응급의료 119</a></li>
+        <li><a href="tel:1393">자살예방 1393</a></li>
+        <li><a href="tel:1577-0199">정신건강 1577-0199</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="copyright">© 2026 HealSense. 본 사이트는 의학적 진단을 제공하지 않으며, 모든 정보는 교육·참고용입니다.</div>
+  <div class="footnote">응급 상황(심한 가슴 통증, 호흡곤란, 편측 마비, 의식 저하, 심한 출혈 등)에서는 이 사이트를 보지 말고 즉시 119에 연락하세요.</div>
+</footer>
+</body>
+</html>
