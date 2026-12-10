@@ -12,7 +12,7 @@ const DATA = (await import('./site-data.json', { with: { type: 'json' } })).defa
 const { CATEGORY_INFO, DISEASE_EXTRA, SEVERITY, COMMON_RED_FLAGS } = await import('./content-data.js');
 
 const SITE = 'https://symptomcheck.pages.dev';
-const TODAY = '2026-08-19';
+const TODAY = '2026-12-10';
 const BRAND = 'HealSense';
 
 const out = (rel) => path.join(ROOT, rel);
