@@ -278,6 +278,10 @@ function head(title, desc, canonical, schema) {
 <meta property="og:locale" content="ko_KR"/>
 <meta property="og:image" content="${SITE}/og-image.png"/>
 <meta name="twitter:card" content="summary_large_image"/>
+<link rel="shortcut icon" href="${SITE}/favicon.ico" sizes="any"/>
+<link rel="icon" type="image/png" sizes="96x96" href="${SITE}/favicon-96x96.png"/>
+<link rel="apple-touch-icon" href="${SITE}/apple-touch-icon.png"/>
+<link rel="manifest" href="/site.webmanifest"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>

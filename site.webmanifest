@@ -1,0 +1,26 @@
+{
+  "name": "HealSense - 건강 자가진단",
+  "short_name": "HealSense",
+  "description": "증상을 선택하여 가능한 질환을 확인할 수 있는 무료 건강 자가진단 도구",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fcf8ff",
+  "theme_color": "#00408b",
+  "icons": [
+    {
+      "src": "https://symptomcheck.pages.dev/favicon-96x96.png",
+      "sizes": "96x96",
+      "type": "image/png"
+    },
+    {
+      "src": "https://symptomcheck.pages.dev/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://symptomcheck.pages.dev/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
